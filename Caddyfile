@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(self), geolocation=(self), microphone=()"
+		Strict-Transport-Security "max-age=31536000"
+	}
+	@nocache path / /index.html /config.js /manifest.webmanifest
+	header @nocache Cache-Control no-cache
+	@spa path /pannello /pannello/* /partner/* /invito/* /p/*
+	rewrite @spa /index.html
+	try_files {path} /index.html
+	file_server
+}
