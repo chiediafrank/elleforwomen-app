@@ -2550,6 +2550,7 @@ body.bsopen .ckb.on{transform:translate(-50%,calc(100% + 140px + var(--safe)))}
 .surf-app .xm-wrap{margin-bottom:-96px}
 
 /* ---------- v9: database online ---------- */
+.cloud-st.exp{pointer-events:auto;cursor:pointer}.relog{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:rgba(40,12,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto}.relog .al-card{width:min(420px,100%);background:#fff}
 .cloud-st{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:9998;background:rgba(30,20,25,.88);color:#fff;font:600 12px/1.2 var(--sans);padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88vw;text-align:center}
 .cloud-st.off,.cloud-st.sv{opacity:1;transform:translateX(-50%) translateY(0)}
 .cloud-st.sv{opacity:.0;transition-delay:.6s}
@@ -5508,8 +5509,8 @@ ARENDER.edit = (el, p) => {
   const { drawGenPrev } = wireGen(S("gen"), G, ED, () => { drawSlotSum(S("slotSum"), ED, () => sync()); sync() });
   drawSlotSum(S("slotSum"), ED, () => sync());
   /* salvataggio */
-  F.querySelectorAll("[data-edsave]").forEach(b => b.onclick = () => {
-    const pub = b.dataset.edsave === "pub";
+  F.querySelectorAll("[data-edsave]").forEach(b => b.onclick = async () => {
+    const pub = b.dataset.edsave === "pub"; if (b.disabled) return;
     const errs = [];
     if (!ED.title.trim()) errs.push(["fs-title", "Inserisci il titolo"]);
     if (pub && !(ED.venue.trim() || ED.address.trim())) errs.push(["fs-place", "Inserisci luogo o indirizzo"]);
@@ -5520,6 +5521,12 @@ ARENDER.edit = (el, p) => {
     if (errs.length) { errs.forEach(([id, m]) => { const s = S(id); s.classList.add("err"); s.querySelector("h3").insertAdjacentHTML("afterend", `<p class="ferr2">${m}</p>`) }); S(errs[0][0]).scrollIntoView({ behavior: "smooth", block: "center" }); toast(errs[0][1]); return }
     clearInterval(tm);
     const it = saveItem(ED, pub);
+    if (CLOUD.on) {
+      const bs = [...F.querySelectorAll("[data-edsave]")]; bs.forEach(x => x.disabled = true); toast("Salvataggio…");
+      const er = (await cloudPushNow()).find(x => x.coll === "items" && x.id === it.id); bs.forEach(x => x.disabled = false);
+      if (er) { if (er.expired) ED.id = it.id; else toast("Non salvata: " + er.it); return }
+      if (CLOUD.offline) { ED.id = it.id; toast("Sei offline: si pubblica appena torna la rete"); return }
+    }
     const secs = Math.round((Date.now() - T0) / 1000), tstr = secs < 60 ? `${Math.max(1, secs)} ${secs <= 1 ? "secondo" : "secondi"}` : `${Math.floor(secs / 60)} min ${pad2(secs % 60)} s`;
     let sent = 0;
     if (pub && S("edNotify").checked) sent = it.exclusive ? pushEligible(it, `Esclusiva per te a ${tc(it.city)} ✨`, it.title, { type: "open", route: "item", p: { id: it.id } }) : pushTo(it.city, ev ? `Nuovo evento a ${tc(it.city)}` : `Nuova collaborazione a ${tc(it.city)}`, it.title + (it.sub && it.sub !== it.title ? " · " + it.sub : ""), { type: "open", route: "item", p: { id: it.id } });
@@ -5777,7 +5784,7 @@ function adminClick(e) {
   if (d.abook !== undefined) return nav(() => aGo("bookings", { item: d.abook }));
   if (d.okview !== undefined) { bsOnClose = null; closeBS(); return viewInApp(d.okview) }
   if (d.okback !== undefined) { bsOnClose = null; closeBS(); A.stack = []; return aGo(d.okback === "event" ? "events" : "items", {}, { root: true }) }
-  if (d.apause !== undefined) { const it = itemOf(d.apause); it.status = it.status === "published" ? "paused" : "published"; it.updated = Date.now(); persist(); toast(it.status === "published" ? "Pubblicata ✓" : "In pausa: non visibile nell'app"); return aRefresh() }
+  if (d.apause !== undefined) { const it = itemOf(d.apause); it.status = it.status === "published" ? "paused" : "published"; it.updated = Date.now(); persist(); const okT = it.status === "published" ? "Pubblicata ✓" : "In pausa: non visibile nell'app"; if (CLOUD.on) cloudPushNow().then(e => { if (!e.length && !CLOUD.offline) toast(okT); aRefresh() }); else toast(okT); return aRefresh() }
   if (d.adel !== undefined) { const it = itemOf(d.adel), n = bOf(it.id).filter(b => ["pending", "confirmed"].includes(b.status) && dtOf(b.date, b.time) > new Date()).length; openBS("Elimina", `<p class="prose">Eliminare <b>${esc(it.title)}</b>?${n ? ` Ci sono <b>${n}</b> prenotazioni future: conviene metterla in pausa.` : ""}</p><div class="row-btns" style="margin-top:16px"><button class="abtn" id="dPause">Metti in pausa</button><button class="abtn danger" id="dGo">Elimina</button></div>`, c => { c.querySelector("#dPause").onclick = () => { it.status = "paused"; persist(); closeBS(); aRefresh() }; c.querySelector("#dGo").onclick = () => { db.items = db.items.filter(x => x !== it); persist(); closeBS(); toast("Eliminata"); aRefresh() } }); return }
   if (d.afs !== undefined) { AF.st = d.afs; return aRefresh() }
   if (d.bapprove !== undefined) return bookingAction("approve", d.bapprove);
@@ -7647,22 +7654,28 @@ const SB = {
   hdr(extra) { return { apikey: ELLE_CFG.supabaseKey, Authorization: "Bearer " + (CLOUD.ses ? CLOUD.ses.access_token : ELLE_CFG.supabaseKey), "Content-Type": "application/json", ...(extra || {}) } },
   async raw(method, path, body, extra, noAuth) {
     if (!noAuth) await SB.fresh();
+    if (!noAuth && !CLOUD.ses && CLOUD.role !== "anon" && CLOUD.role !== "partner") { cloudExpired(); if (!(CLOUD.role === "girl" && method === "GET")) throw expErr() }
+    const tk0 = CLOUD.ses && CLOUD.ses.access_token;
     let r; try { r = await fetch(SB.base() + path, { method, headers: noAuth ? { apikey: ELLE_CFG.supabaseKey, "Content-Type": "application/json" } : SB.hdr(extra), body: body === undefined ? undefined : typeof body === "string" || body instanceof Blob ? body : JSON.stringify(body) }) }
     catch (e) { const x = new Error("offline"); x.offline = true; throw x }
     const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null } catch (e) { j = t }
-    if (!r.ok) { const x = new Error((j && (j.message || j.msg || j.error_description || j.error)) || "HTTP " + r.status); x.status = r.status; x.body = j; if (r.status === 401 && CLOUD.ses && !noAuth) { sesSet(null) } throw x }
+    if (!r.ok) { const x = new Error((j && (j.message || j.msg || j.error_description || j.error)) || "HTTP " + r.status); x.status = r.status; x.body = j; if (r.status === 401 && tk0 && !noAuth) { if (!SB._rt) { SB._rt = true; try { await SB.fresh(tk0); if (CLOUD.ses && CLOUD.ses.access_token !== tk0) return await SB.raw(method, path, body, extra) } finally { SB._rt = false } } if (!CLOUD.ses && CLOUD.role !== "anon") { cloudExpired(); throw expErr() } } throw x }
     return j;
   },
   get: (path) => SB.raw("GET", path),
   rpc: (fn, args) => SB.raw("POST", "/rest/v1/rpc/" + fn, args || {}),
-  async fresh() {
-    const s = CLOUD.ses; if (!s || !s.refresh_token) return;
-    if (Date.now() / 1000 < (s.expires_at || 0) - 90) return;
-    if (SB._rf) return SB._rf;
-    SB._rf = (async () => {
-      try { const j = await SB.raw("POST", "/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh_token }, null, true); sesSet(j) }
-      catch (e) { if (!e.offline) sesSet(null) } finally { SB._rf = null }
-    })(); return SB._rf;
+  // rinnovo dell'accesso: un solo rinnovo alla volta anche con più schede aperte; si esce solo se il server lo rifiuta davvero
+  async fresh(bad) {
+    const due = () => { const s = CLOUD.ses; return !!(s && s.refresh_token) && (bad ? s.access_token === bad : Date.now() / 1000 >= (s.expires_at || 0) - 90) };
+    if (!due()) return; if (SB._rf) return SB._rf;
+    const adopt = () => { const o = store.get(SES_KEY, null); if (o && o.access_token && o.access_token !== CLOUD.ses.access_token && o.user && o.user.id === CLOUD.uid && (o.expires_at || 0) > Date.now() / 1000 + 90) { CLOUD.ses = o; return true } return false };
+    const go = async () => {
+      if (adopt() || !due()) return;
+      try { sesSet(await SB.raw("POST", "/auth/v1/token?grant_type=refresh_token", { refresh_token: CLOUD.ses.refresh_token }, null, true)) }
+      catch (e) { if (e.offline || adopt()) return; if ([400, 401, 403].includes(e.status)) sesSet(null) }
+    };
+    SB._rf = (navigator.locks ? navigator.locks.request("elle_session", go) : go()).finally(() => { SB._rf = null });
+    return SB._rf;
   },
   otp: email => SB.raw("POST", "/auth/v1/otp", { email, create_user: true, data: {} }, null, true),
   verify: (email, token) => SB.raw("POST", "/auth/v1/verify", { type: "email", email, token }, null, true),
@@ -7672,6 +7685,7 @@ const SB = {
   logout: () => SB.raw("POST", "/auth/v1/logout", {}).catch(() => { })
 };
 const SES_KEY = "elle_session";
+const expErr = () => { const x = new Error("ELLE_ACCESSO_SCADUTO"); x.expired = true; x.status = 401; return x };
 function sesSet(j) {
   if (j && j.access_token) { CLOUD.ses = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (+j.expires_in || 3600), user: j.user || CLOUD.ses && CLOUD.ses.user || null }; CLOUD.uid = CLOUD.ses.user ? CLOUD.ses.user.id : null; store.set(SES_KEY, CLOUD.ses) }
   else { CLOUD.ses = null; CLOUD.uid = null; try { localStorage.removeItem(SES_KEY) } catch (e) { } }
@@ -7799,7 +7813,7 @@ function girlBotLog() {
 /* ---------- invio delle modifiche ---------- */
 const SNAP = new Map();
 const snapSet = r => SNAP.set(r.coll + "|" + r.id, { s: canon(r.data) + "#" + (r.owner || ""), r: { coll: r.coll, id: String(r.id), owner: r.owner || null, data: clean(r.data) } });
-const ERR_IT = { ELLE_POSTI_ESAURITI: "Posti esauriti: qualcun'altra è stata più veloce", ELLE_PROPOSTA_NON_DISPONIBILE: "Questa proposta non è più disponibile", ELLE_PROPOSTA_NON_TROVATA: "Questa proposta non è più disponibile", ELLE_STATO_NON_AMMESSO: "Operazione non consentita", ELLE_NON_TUA: "Operazione non consentita", ELLE_WELLS_INSUFFICIENTI: "Wells insufficienti", ELLE_PREMIO_ESAURITO: "Premio esaurito", ELLE_ANNUNCIO_CHIUSO: "Le candidature per questo annuncio sono chiuse", ELLE_GIA_CANDIDATA: "Ti sei già candidata a questo annuncio" };
+const ERR_IT = { ELLE_ACCESSO_SCADUTO: "Il tuo accesso è scaduto: esci, rientra e riprova", ELLE_POSTI_ESAURITI: "Posti esauriti: qualcun'altra è stata più veloce", ELLE_PROPOSTA_NON_DISPONIBILE: "Questa proposta non è più disponibile", ELLE_PROPOSTA_NON_TROVATA: "Questa proposta non è più disponibile", ELLE_STATO_NON_AMMESSO: "Operazione non consentita", ELLE_NON_TUA: "Operazione non consentita", ELLE_WELLS_INSUFFICIENTI: "Wells insufficienti", ELLE_PREMIO_ESAURITO: "Premio esaurito", ELLE_ANNUNCIO_CHIUSO: "Le candidature per questo annuncio sono chiuse", ELLE_GIA_CANDIDATA: "Ti sei già candidata a questo annuncio" };
 const errIt = m => { const k = Object.keys(ERR_IT).find(k => String(m || "").includes(k)); return k ? ERR_IT[k] : /row-level|permission/.test(m) ? "Operazione non consentita" : "Non è stato possibile salvare, riprova" };
 let PUSHING = null;
 function cloudSchedule() { if (!CLOUD.ready) return; clearTimeout(CLOUD.pushT); CLOUD.pushT = setTimeout(() => cloudPush(), 450) }
@@ -7810,12 +7824,13 @@ async function cloudPush() {
   return PUSHING;
 }
 async function doPush() {
-  if (CLOUD.role === "anon" || !CLOUD.ses) return [];
+  if (CLOUD.role === "anon") return [];
   if (CLOUD.role === "girl") girlBotLog();
   const M = toRecs(db), up = [], dels = [], errs = [];
   for (const [k, r] of M) { const sn = SNAP.get(k), s = canon(r.data) + "#" + (r.owner || ""); if (sn && sn.s === s) continue; if (canWrite(r)) { if (CLOUD.role === "girl" && r.coll === "inbox" && r.owner !== CLOUD.uid && !r.data.by) { r.data.by = CLOUD.uid } up.push(r) } else { if (CLOUD.role === "girl") girlTranslate(k, r, sn && sn.r); snapSet(r) } }
   for (const [k, sn] of SNAP) if (!M.has(k)) { if (canDel(sn.r.coll, sn.r)) dels.push(sn.r); else SNAP.delete(k) }
   if (!up.length && !dels.length) return errs;
+  if (!CLOUD.ses) return pushExpired(up);
   CLOUD.saving = true; cloudBadge();
   const by = {}; up.forEach(r => (by[r.coll] || (by[r.coll] = [])).push(r));
   const RK = { users_private: 1, users: 2, partners: 3, partners_private: 4, items: 5, coupons: 6, bookings: 10, payments: 11, likes: 60, matches: 61, chat_msgs: 62, inbox: 70 };
@@ -7829,8 +7844,9 @@ async function doPush() {
       const part = rows.slice(i, i + 200);
       try { await send(part) }
       catch (e) {
+        if (e.expired) { CLOUD.saving = false; return pushExpired(up) }
         if (e.offline) { CLOUD.saving = false; CLOUD.offline = true; cloudBadge(); return errs }
-        for (const r of part) { try { await send([r]) } catch (e2) { if (e2.offline) { CLOUD.offline = true; break } errs.push({ coll: r.coll, id: r.id, msg: e2.message, it: errIt(e2.message) }); console.warn("[elle] non salvato", r.coll, r.id, e2.message); await refetchOne(r.coll, r.id) } }
+        for (const r of part) { try { await send([r]) } catch (e2) { if (e2.expired) { CLOUD.saving = false; return pushExpired(up) } if (e2.offline) { CLOUD.offline = true; break } errs.push({ coll: r.coll, id: r.id, msg: e2.message, it: errIt(e2.message) }); console.warn("[elle] non salvato", r.coll, r.id, e2.message); await refetchOne(r.coll, r.id) } }
       }
     }
   }
@@ -7839,11 +7855,60 @@ async function doPush() {
     for (let i = 0; i < dc[c].length; i += 80) {
       const part = dc[c].slice(i, i + 80);
       try { await SB.raw("DELETE", `/rest/v1/records?coll=eq.${encodeURIComponent(c)}&id=in.(${part.map(r => '"' + String(r.id).replace(/["\\]/g, "") + '"').join(",")})`); part.forEach(r => SNAP.delete(r.coll + "|" + r.id)) }
-      catch (e) { if (e.offline) break; part.forEach(r => SNAP.delete(r.coll + "|" + r.id)); console.warn("[elle] non cancellato", c, e.message) }
+      catch (e) { if (e.offline || e.expired) break; part.forEach(r => SNAP.delete(r.coll + "|" + r.id)); console.warn("[elle] non cancellato", c, e.message) }
     }
   }
   CLOUD.saving = false; CLOUD.offline = false; cloudBadge(); store.set(DB_KEY, db);
+  if (errs.length && CLOUD.role === "staff") toast("Non salvato: " + errs[0].it);
   return errs;
+}
+/* ---------- accesso scaduto: non si perde nulla e non si dice "salvato" se non è vero ---------- */
+function pushExpired(up) {
+  cloudExpired();
+  // lo staff tiene le modifiche in attesa e le invia appena rientra; per le ragazze l'azione non riuscita si annulla
+  if (CLOUD.role === "girl") up.forEach(r => { const sn = SNAP.get(r.coll + "|" + r.id); applyRow(db, sn ? sn.r : { coll: r.coll, id: r.id }, !sn) });
+  return up.map(r => ({ coll: r.coll, id: r.id, msg: "ELLE_ACCESSO_SCADUTO", it: ERR_IT.ELLE_ACCESSO_SCADUTO, expired: true }));
+}
+function cloudExpired() {
+  if (CLOUD.role === "anon" || CLOUD.role === "partner") return;
+  CLOUD.expired = true; cloudBadge();
+  if (CLOUD.ready && (CLOUD.role === "staff" || CLOUD.role === "legal")) cloudRelogin();
+}
+function cloudRelogin() {
+  if (CLOUD.role === "girl") { CLOUD.expired = false; CLOUD.role = "anon"; db.me = null; CLOUD.last = ""; cloudBadge(); closeBS(); showLanding(); return cloudPull(true).then(() => { persist(); openLoginForm() }) }
+  if (S("reLog")) return;
+  const el = document.createElement("div"); el.id = "reLog"; el.className = "relog";
+  el.innerHTML = `<form class="al-card" novalidate><p class="a-kick">ACCESSO SCADUTO</p><h1>Rientra per salvare</h1><p class="al-sub">Le ultime modifiche non sono ancora online. Inserisci la password: le salviamo subito, senza perdere nulla.</p>
+   <label class="af-l">Email<input type="email" name="e" autocomplete="username" value="${esc((CLOUD.staffRow || {}).email || "")}"></label><label class="af-l">Password<input type="password" name="p" autocomplete="current-password"></label><p class="ferr" id="reE"></p><button class="abtn primary wide" type="submit">Rientra e salva</button></form>`;
+  document.body.append(el); const F = el.querySelector("form"), E = S("reE");
+  F.onsubmit = async e => {
+    e.preventDefault(); const em = F.e.value.trim(), pw = F.p.value; if (!em || !pw) { E.textContent = "Inserisci email e password."; return }
+    const b = F.querySelector("button"); b.disabled = true; b.textContent = "Salvataggio…"; const stop = m => { E.textContent = m; b.disabled = false; b.textContent = "Rientra e salva" };
+    try {
+      const j = await SB.password(em, pw); if (!j.user || j.user.id !== (CLOUD.staffRow || {}).user_id) return stop("Usa la stessa email con cui eri entrata.");
+      sesSet(j); CLOUD.expired = false; cloudBadge(); const er = await cloudPushNow(); el.remove();
+      if (!er.length) toast("Tutto salvato ✓"); await cloudPull(false); if (SURF === "admin" && A.r !== "edit") aRefresh();
+    } catch (x) { stop(x.offline ? "Sei offline: controlla la connessione." : "Email o password non corrette.") }
+  };
+}
+// proposte rimaste solo su questo dispositivo (accesso scaduto prima del salvataggio): si propone di recuperarle
+function rescueStash(cache) {
+  if (!cache || !cache.cloud || !cache.staff || !(cache.items || []).length) return;
+  store.set("elle_rescue", { at: Date.now(), items: cache.items.filter(i => i.updated && Date.now() - i.updated < 14 * 864e5) });
+}
+async function rescueOffer() {
+  const R = store.get("elle_rescue", null); if (!R || CLOUD.role !== "staff") return;
+  let L_ = (R.items || []).filter(i => { const o = itemOf(i.id); return !o || (+i.updated || 0) > (+o.updated || 0) });
+  const drop = () => { try { localStorage.removeItem("elle_rescue") } catch (e) { } };
+  if (L_.length) { try { const g = await SB.get("/rest/v1/deleted?select=id&coll=eq.items"); const G = new Set(g.map(x => x.id)); L_ = L_.filter(i => !G.has(i.id)) } catch (e) { return } }
+  if (!L_.length) return drop();
+  const show = () => {
+    if (SURF !== "admin" || bsOpen || !S("amain").querySelector(".a-kick,.ailist,h1")) return setTimeout(show, 700);
+    openBS("Da recuperare", `<p class="prose">${L_.length === 1 ? "Questa proposta era rimasta" : "Queste proposte erano rimaste"} solo su questo dispositivo e non ${L_.length === 1 ? "è" : "sono"} online:</p><p class="prose">${L_.map(i => `<b>${esc(i.title)}</b> · ${esc(tc(i.city))} · ${i.status === "published" ? "da pubblicare" : "bozza o in pausa"}`).join("<br>")}</p><div class="row-btns" style="margin-top:16px"><button class="abtn" id="rsNo">Non mi serve</button><button class="abtn primary" id="rsGo">Recupera e salva</button></div>`, c => {
+      S("rsNo").onclick = () => { drop(); closeBS() };
+      S("rsGo").onclick = async () => { L_.forEach(i => replaceIn(db.items, clean(i), o => o.id)); persist(); const er = await cloudPushNow(); closeBS(); if (!er.length) { drop(); toast("Recuperate e salvate ✓") } aRefresh() };
+    });
+  }; show();
 }
 function serverBackAll(rows) {
   if (!rows.length) return; const M = toRecs(db), ch = [];
@@ -7911,6 +7976,8 @@ function cloudRefreshUI() {
 function cloudBadge() {
   if (!CLOUD.on) return; let el = S("cloudSt");
   if (!el) { el = document.createElement("div"); el.id = "cloudSt"; el.className = "cloud-st"; document.body.append(el) }
+  el.onclick = CLOUD.expired ? cloudRelogin : null;
+  if (CLOUD.expired) { el.className = "cloud-st off exp"; el.textContent = "Accesso scaduto · tocca per rientrare"; return }
   el.className = "cloud-st" + (CLOUD.offline ? " off" : CLOUD.saving ? " sv" : "");
   el.textContent = CLOUD.offline ? "Sei offline · le modifiche partono appena torna la rete" : CLOUD.saving ? "Salvataggio…" : "";
 }
@@ -7944,7 +8011,7 @@ async function cloudUpload(dataUrl) {
 
 /* ---------- accesso: codice via email (ragazze), password (staff) ---------- */
 async function cloudWhoAmI() {
-  CLOUD.role = "anon"; if (!CLOUD.ses) return;
+  CLOUD.role = "anon"; CLOUD.expired = false; if (!CLOUD.ses) return;
   try {
     const st = await SB.get("/rest/v1/staff?select=*&user_id=eq." + CLOUD.uid);
     if (st && st.length) { const s = st[0]; CLOUD.staffRow = s; CLOUD.role = s.role === "Legale" ? "legal" : "staff"; db.staff = s.team_id; db.me = null; return }
@@ -8000,7 +8067,7 @@ async function cloudSendOtp(email, errEl) {
 }
 async function cloudAfterLogin() {
   await cloudWhoAmI(); CLOUD.last = ""; await cloudPull(true);
-  if (CLOUD.role === "staff" || CLOUD.role === "legal") { ensureTeamRow(); await cloudFirstSetup(); return "staff" }
+  if (CLOUD.role === "staff" || CLOUD.role === "legal") { ensureTeamRow(); await cloudFirstSetup(); rescueOffer(); return "staff" }
   return me() ? "girl" : "new";
 }
 async function cloudLogout(where) {
@@ -8054,7 +8121,7 @@ async function cloudBoot(route) {
   const hp = new URLSearchParams(location.hash.slice(1)); let recovery = false;
   if (hp.get("access_token")) { sesSet({ access_token: hp.get("access_token"), refresh_token: hp.get("refresh_token"), expires_in: +hp.get("expires_in") || 3600 }); recovery = hp.get("type") === "recovery"; try { const u = await SB.get("/auth/v1/user"); CLOUD.ses.user = u; CLOUD.uid = u.id; store.set(SES_KEY, CLOUD.ses) } catch (e) { } history.replaceState(null, "", location.pathname) }
   else { const s = store.get(SES_KEY, null); if (s && s.access_token) { CLOUD.ses = s; CLOUD.uid = s.user && s.user.id } }
-  const cache = store.get(DB_KEY, null); db = cache && cache.cloud ? cache : cloudBase();
+  const cache = store.get(DB_KEY, null); db = cache && cache.cloud ? cache : cloudBase(); rescueStash(cache);
   const pm = location.hash.match(/^#partner\/(\w+)/);
   try {
     if (pm) { CLOUD.role = "partner"; CLOUD.ptok = pm[1]; store.set("elle_ptok", pm[1]); }
@@ -8066,7 +8133,7 @@ async function cloudBoot(route) {
     else if (e.offline) { CLOUD.offline = true; toast("Sei offline: vedi gli ultimi dati salvati") }
   }
   CLOUD.ready = true; cloudSplash(false); cloudBadge();
-  if (CLOUD.role === "staff") { ensureTeamRow(); cloudFirstSetup() }
+  if (CLOUD.role === "staff") { ensureTeamRow(); cloudFirstSetup(); rescueOffer() }
   if (recovery) return cloudNewPassword();
   if (CLOUD.role === "partner") { setSurface("partner"); drawPartner(); history.replaceState(null, "", "/#partner") }
   else if (CLOUD.badLink) { setSurface("partner"); partnerLogin(); history.replaceState(null, "", "/#partner") }
