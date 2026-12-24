@@ -2699,6 +2699,9 @@ html:has(body.surf-landing),body.surf-landing{background:var(--deep)}
    Quella fascia prende lo sfondo della pagina: lo coloriamo come il bordo basso di ogni schermata, così è tutto un pezzo unico. */
 html:has(body.surf-landing),body.surf-landing{background:#452530 linear-gradient(90deg,#451722 0%,#42141f 17%,#471c26 34%,#491b26 50%,#5c2835 67%,#6b3543 84%,#733d4b 100%)}
 html:has(body.surf-admin),body.surf-admin{background:#fff}
+/* iPhone (iOS 26) da Home: la fascia sotto la pagina ha un colore unico (#412730 a schermo).
+   Il fondo della prima pagina sfuma verso quello stesso colore, così fascia e pagina sono un pezzo solo. */
+.landing:after{background-image:linear-gradient(180deg,rgba(65,39,48,0) 76%,rgba(65,39,48,.85) 93%,#412730 100%),repeating-linear-gradient(35deg,rgba(255,255,255,.025) 0 1px,transparent 1px 6px)}
 html:has(body.surf-partner),body.surf-partner{background:var(--ivory)}
 
 /* ---------- v16: "Altra città" ---------- */
