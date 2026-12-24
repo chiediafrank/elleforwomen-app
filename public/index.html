@@ -7982,8 +7982,8 @@ function otpForm(email, onDone, back) {
     const F = S("otpF"), E = S("otpE"), R = S("otpR");
     setTimeout(() => { try { F.code.focus() } catch (e) { } }, 300);
     const tick = () => { R.disabled = left > 0; R.textContent = left > 0 ? `Invia di nuovo tra ${left}s` : "Non è arrivato? Invia di nuovo"; if (left > 0) { left--; tm = setTimeout(tick, 1000) } };
-    left = 30; tick();
-    R.onclick = async () => { if (left > 0) return; try { await SB.otp(email); toast("Nuovo codice inviato ♡"); left = 30; tick() } catch (e) { E.textContent = e.status === 429 ? "Troppe richieste: aspetta un minuto." : "Invio non riuscito, riprova." } };
+    left = 60; tick();
+    R.onclick = async () => { if (left > 0) return; try { await SB.otp(email); toast("Nuovo codice inviato ♡"); left = 60; tick() } catch (e) { E.textContent = e.status === 429 ? "Troppe richieste: aspetta un minuto." : "Invio non riuscito, riprova." } };
     S("otpB").onclick = () => { clearTimeout(tm); back() };
     F.onsubmit = async e => {
       e.preventDefault(); const code = String(F.code.value || "").replace(/\D/g, ""); if (code.length < 6) { E.textContent = "Inserisci il codice di 6 cifre."; return }
