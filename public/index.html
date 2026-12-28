@@ -948,7 +948,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .a-brand{display:flex;align-items:baseline;gap:10px;padding:0 10px 18px}
 .a-brand .lk-mini{font:italic 500 30px var(--serif);letter-spacing:-.06em;color:#fff}
 .a-brand span:last-child{font-size:9px;letter-spacing:.24em;font-weight:700;color:#c9a3ab}
-.a-new{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:linear-gradient(135deg,#c84f78,#8a3352);color:#fff;font-size:13.5px;font-weight:700;margin-bottom:16px;box-shadow:0 8px 20px rgba(200,79,120,.28)}
+.a-new{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:linear-gradient(135deg,#c84f78,#8a3352);color:#fff;font-size:13.5px;font-weight:700;margin-bottom:16px;box-shadow:0 8px 20px rgba(200,79,120,.28)}
 .a-new:hover{filter:brightness(1.07)}
 .a-nav{display:flex;flex-direction:column;gap:2px}
 .a-nav button{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:10px;color:#d9bfc4;font-size:13.5px;text-align:left;transition:background-color .2s,color .2s}
@@ -2444,9 +2444,24 @@ body.bsopen .ckb.on{transform:translate(-50%,calc(100% + 140px + var(--safe)))}
 .empty-x{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:22px;background:#fff;text-align:left;border:1px dashed var(--line)}
 .empty-x svg{color:var(--wine)}.empty-x b{display:block}.empty-x small{color:var(--muted)}
 .hfoot{height:18px}
-.xseg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 18px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--wine) 8%,#fff);box-shadow:inset 0 1px 2px rgba(74,35,48,.08)}
-.xseg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(74,35,48,.14);transform:translateX(calc(var(--xi) * 100%));transition:transform .45s cubic-bezier(.25,1.4,.45,1)}
-.xseg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;font-size:14px;font-weight:600;color:var(--muted);transition:color .25s}
+.evc.locked .ribbon{display:none}
+.trrow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line,#eadfd8)}.trrow>input{grid-column:1/-1;width:100%}.trrow .mini-l{width:auto;min-width:0}.trrow .mini-l input{width:100%;padding-right:68px!important;-moz-appearance:textfield}.trrow .mini-l input::-webkit-inner-spin-button{display:none}
+@media(max-width:640px){.trrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trnote{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.evc{position:relative}.evc.locked .evimg{filter:grayscale(1) opacity(.62)}.evc.locked .evb{opacity:.62;filter:grayscale(1)}
+.lkpill{position:absolute;left:12px;right:12px;top:104px;z-index:3;display:flex;width:max-content;max-width:calc(100% - 24px);align-items:center;gap:7px;padding:8px 12px;border-radius:99px;background:rgba(30,20,25,.86);color:#fff;font:600 12px/1.25 var(--sans)}.lkpill svg{flex:none}
+.plsel{display:grid;gap:8px;margin-bottom:6px}.plsel button{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}.plsel button.on{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine)}.plsel b,.plsel small{display:block}.plsel small{color:var(--muted);font-size:12.5px}.plsel svg{flex:none;margin-top:2px;color:var(--wine)}
+.mealh{margin:12px 0 6px;font:600 13px/1.2 var(--sans);color:var(--wine)}
+.gquick.meal{margin:0 0 10px}.gquick.meal .on{background:var(--wine);color:#fff}
+.ptc-i{display:grid;gap:7px;margin:4px 0 12px;font-size:13.5px}.ptc-i>span{display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}.ptc-i svg{flex:none;margin-top:2px;opacity:.7}.ptc-i .hot{color:#a3263b;font-weight:600}.ptc-i small{color:var(--muted)}.ptc-i .row-btns{margin-top:4px;flex-wrap:wrap}
+.abtn.wa{background:#1d7a46;border-color:#1d7a46;color:#fff;text-decoration:none}
+.bdc{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:10px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink)}.bdc img,.bdc-e{flex:none;width:64px;height:64px;border-radius:13px;object-fit:cover;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--wine) 8%,#fff)}.bdc-t{flex:1;min-width:0;display:grid;gap:3px}.bdc-t small{color:var(--muted);font-size:12px}.bdc-t b{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}.bdc-t>span{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}.bdc-t em{font-style:normal;font-weight:700;color:var(--wine)}.bdc-t i{font-style:normal}
+.tchips.bdk{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 12px;padding:0 20px;scrollbar-width:none}.tchips.bdk button{flex:none}.bd-img{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:12px}.bd-pr{font:700 22px/1.2 var(--sans);color:var(--wine);margin:4px 0 8px}
+.bdph{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px;border:1px dashed var(--line);border-radius:14px}.bdph span{width:54px;height:54px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--wine) 8%,#fff);overflow:hidden}.bdph img{width:100%;height:100%;object-fit:cover}
+.air.bda .air-cv{font-size:26px;display:grid;place-items:center;overflow:hidden}.air.bda .air-cv img{width:100%;height:100%;object-fit:cover}
+.xseg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 18px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--wine) 8%,#fff);box-shadow:inset 0 1px 2px rgba(74,35,48,.08)}
+.xseg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(74,35,48,.14);transform:translateX(calc(var(--xi) * 100%));transition:transform .45s cubic-bezier(.25,1.4,.45,1)}
+.xseg button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;font-size:12.5px;font-weight:600;color:var(--muted);transition:color .25s}
 .xseg button.on{color:var(--wine)}
 .xbody.xin{animation:xin .38s var(--e) both}
 @keyframes xin{from{opacity:0;transform:translateY(10px)}}
@@ -3066,11 +3081,15 @@ const isActive = b => ACTIVE.includes(b.status);
 const bOf = itId => db.bookings.filter(b => b.itemId === itId);
 const usedOne = it => bOf(it.id).filter(isActive).reduce((s, b) => s + b.qty, 0);
 const leftOne = it => Math.max(0, (+it.seats || 0) - usedOne(it));
-const usedSlot = (it, d, t) => bOf(it.id).filter(b => isActive(b) && b.date === d && b.time === t).reduce((s, b) => s + b.qty, 0);
-const slotLeft = (it, d, t) => Math.max(0, (+it.slotCap || 1) - usedSlot(it, d, t));
-function futureSlots(it, from) {
+const twoPl = it => !!(it && it.two && it.mode === "slots" && (it.venue2 || it.address2));
+const atPlace = (it, b) => it && b && +b.place === 2 && twoPl(it) ? { ...it, venue: it.venue2 || it.venue, address: it.address2 || "", geo: null, geoSrc: "" } : it;
+const plName = (it, n) => n === 2 ? (it.venue2 && it.venue2 !== it.venue ? it.venue2 : it.address2 || it.venue2) : (it.venue2 && it.venue2 !== it.venue ? it.venue : it.address || it.venue);
+const usedSlot = (it, d, t, pl) => bOf(it.id).filter(b => isActive(b) && b.date === d && b.time === t && (!pl || (+b.place || 1) === pl)).reduce((s, b) => s + b.qty, 0);
+// con due sedi i posti si contano separatamente per ogni sede
+const slotLeft = (it, d, t, pl) => { const c = +it.slotCap || 1; return !twoPl(it) ? Math.max(0, c - usedSlot(it, d, t)) : pl ? Math.max(0, c - usedSlot(it, d, t, pl)) : Math.max(0, c - usedSlot(it, d, t, 1)) + Math.max(0, c - usedSlot(it, d, t, 2)) };
+function futureSlots(it, from, pl) {
   const now = from || new Date(), out = [];
-  Object.keys(it.slots || {}).sort().forEach(d => (it.slots[d] || []).slice().sort().forEach(t => { if (dtOf(d, t) > now) out.push({ date: d, time: t, left: slotLeft(it, d, t) }) }));
+  Object.keys(it.slots || {}).sort().forEach(d => (it.slots[d] || []).slice().sort().forEach(t => { if (dtOf(d, t) > now) out.push({ date: d, time: t, left: slotLeft(it, d, t, pl) }) }));
   return out;
 }
 const itStart = it => it.mode === "oneshot" ? (it.date ? dtOf(it.date, it.time) : null) : (s => s ? dtOf(s.date, s.time) : null)(futureSlots(it).find(x => x.left > 0) || futureSlots(it)[0]);
@@ -3086,13 +3105,18 @@ const freeFor = (it, t) => !!it.freeFor && RANK[t || "none"] >= RANK[it.freeFor]
 const minTrPrice = it => (it.treatments || []).length ? Math.min(...it.treatments.map(x => +x.price || 0)) : 0;
 function basePrice(it, tr) { return it.mode === "slots" ? (tr ? +tr.price || 0 : minTrPrice(it)) : +it.price || 0 }
 function unitPrice(it, t, tr) { const b = basePrice(it, tr); if (b <= 0 || freeFor(it, t)) return 0; return isEvent(it) ? Math.round(b * (1 - EVDISC[t || "none"]) * 100) / 100 : b }
+// saldo: la parte che la ragazza paga direttamente in struttura (l'acconto è "price")
+const balOf = (it, tr) => it && it.mode === "slots" ? +((tr || (it.treatments || [])[0] || {}).bal) || 0 : 0;
+const hasBal = it => it.mode === "slots" && (it.treatments || []).some(x => +x.bal > 0);
+const totPrice = (it, t, tr) => Math.round((unitPrice(it, t, tr) + balOf(it, tr)) * 100) / 100;
 function priceLabel(it, t) {
+  if (hasBal(it)) { const L = it.treatments.map(x => totPrice(it, t, x)), m = Math.min(...L); return (new Set(L).size > 1 ? "da " : "") + eur(m) }
   const b = basePrice(it); if (b <= 0) return "Gratis";
   if (freeFor(it, t)) return "Incluso " + TIER_S[it.freeFor === "silver" && t === "gold" ? "gold" : it.freeFor];
   const u = unitPrice(it, t), multi = it.mode === "slots" && new Set(it.treatments.map(x => +x.price)).size > 1;
   return (multi ? "da " : "") + eur(u);
 }
-function priceHTML(it, t) { const b = basePrice(it), u = unitPrice(it, t), L = minList(it), top = Math.max(L, b); if (top > 0 && u < top) return `<s>${eur(top)}</s>${esc(priceLabel(it, t))}`; return esc(priceLabel(it, t)) }
+function priceHTML(it, t) { if (hasBal(it)) { const m = Math.min(...it.treatments.map(x => totPrice(it, t, x))), L = minList(it); return (L > m ? `<s>${eur(L)}</s>` : "") + esc(priceLabel(it, t)) } const b = basePrice(it), u = unitPrice(it, t), L = minList(it), top = Math.max(L, b); if (top > 0 && u < top) return `<s>${eur(top)}</s>${esc(priceLabel(it, t))}`; return esc(priceLabel(it, t)) }
 function seatsLabel(it) {
   if (it.mode === "oneshot") { const l = leftOne(it); if (l <= 0) return "Sold out"; if (l <= Math.max(3, Math.round(it.seats * .15))) return `Ultimi ${l} posti`; return "" }
   const fs = futureSlots(it); if (!fs.length) return "Nuove date in arrivo"; const free = fs.filter(s => s.left > 0); if (!free.length) return "Tutto prenotato"; return "";
@@ -3642,7 +3666,7 @@ function greeting() { const h = new Date().getHours(); return h < 12 ? "BUONGIOR
 const igCard = (title, sub) => `<a class="igcard press" href="${IG_DM}" target="_blank" rel="noopener noreferrer"><span class="igc-ic">${ic("ig", 22)}</span><span><b>${esc(title || "Scrivici su Instagram")}</b><small>${esc(sub || "Rispondiamo in DM a @" + IG_HANDLE)}</small></span>${ic("ur", 16)}</a>`;
 const statusChip = b => ({ pending: '<span class="chip st-pend">IN ATTESA</span>', confirmed: '<span class="chip st-ok">CONFERMATA</span>', attended: '<span class="chip st-att">PARTECIPATO</span>', cancelled: '<span class="chip st-can">CANCELLATA</span>', rejected: '<span class="chip st-can">NON SELEZIONATA</span>' }[b.status] || "");
 function downloadIcs(it, b) {
-  const s = b ? dtOf(b.date, b.time) : itStart(it); if (!s) return;
+  it = atPlace(it, b); const s = b ? dtOf(b.date, b.time) : itStart(it); if (!s) return;
   const tr = b && it.treatments ? it.treatments.find(x => x.id === b.treatmentId) : null;
   const e = new Date(s.getTime() + ((tr && tr.dur) || it.dur || 90) * 60000);
   const f = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), x = v => String(v || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
@@ -3699,9 +3723,15 @@ function cardMedia(it, ad) {
   const presale = ad ? '<span class="ribbon spon">IN EVIDENZA</span>' : it.presale && new Date() < new Date(it.presale) ? '<span class="ribbon">PREVENDITA GOLD</span>' : isNewItem(it) ? '<span class="ribbon new">NEW</span>' : "";
   return `<span class="evimg" style="background:${coverStyle(it)}">${coverHTML(it, 36)}${date}${tb}${presale}</span>`;
 }
+// motivo per cui la ragazza non può ancora partecipare ("" = può prenotare)
+function lockWhy(it, u) {
+  if (!db.me || SURF !== "app" || !u || !u.id || myActive(it.id)) return "";
+  if (!canAccess(it, u.tier)) return "Riservata " + (it.access === "gold" ? "Gold" : TIER_S[it.access] + "+");
+  const c = reqCheck(it, u); if (!c || c.ok) return ""; const k = c.r.find(x => !x.ok); return k.k === "ig" ? "Serve il profilo Instagram aperto" : k.l;
+}
 function itemCard(it, full, ad) {
-  const u = me() || { tier: "none" }, mine = db.me ? myActive(it.id) : null;
-  return `<button class="evc press ${full ? "full" : ""} ${ad ? "is-feat" : ""}" data-item="${it.id}" ${ad && !ad.pv ? `data-adclick="${ad.id}"` : ""}>${cardMedia(it, ad)}<span class="evb"><span class="c">${ad ? '<i class="spon">SPONSORIZZATO</i> · ' : ""}${esc(tc(it.city))} · ${esc(isEvent(it) ? it.cat : catOf(it.cat).l)}${it.mode === "oneshot" && it.time ? " · " + it.time : ""}</span><b>${esc(it.title)}</b><span class="vn">${esc(it.mode === "slots" ? nextLabel(it) : it.sub || it.venue)}</span><span class="m"><span class="pr">${priceHTML(it, u.tier)}</span>${offBadge(it, u.tier)}${mine ? `<span class="mine">✓ ${mine.status === "pending" ? "RICHIESTA INVIATA" : "PRENOTATA"}</span>` : `<span class="seats">${esc(seatsLabel(it))}</span>`}<span class="wv">+${it.wells} ${W_ICON(11)}</span></span></span></button>`;
+  const u = me() || { tier: "none" }, mine = db.me ? myActive(it.id) : null, lk = lockWhy(it, u);
+  return `<button class="evc press ${lk ? "locked" : ""} ${full ? "full" : ""} ${ad ? "is-feat" : ""}" data-item="${it.id}" ${ad && !ad.pv ? `data-adclick="${ad.id}"` : ""}>${cardMedia(it, ad)}${lk ? `<span class="lkpill">${ic("lock", 14)}<span>${esc(lk)}</span></span>` : ""}<span class="evb"><span class="c">${ad ? '<i class="spon">SPONSORIZZATO</i> · ' : ""}${esc(tc(it.city))} · ${esc(isEvent(it) ? it.cat : catOf(it.cat).l)}${it.mode === "oneshot" && it.time ? " · " + it.time : ""}</span><b>${esc(it.title)}</b><span class="vn">${esc(it.mode === "slots" ? nextLabel(it) : it.sub || it.venue)}</span><span class="m"><span class="pr">${priceHTML(it, u.tier)}</span>${offBadge(it, u.tier)}${mine ? `<span class="mine">✓ ${mine.status === "pending" ? "RICHIESTA INVIATA" : "PRENOTATA"}</span>` : `<span class="seats">${esc(seatsLabel(it))}</span>`}<span class="wv">+${it.wells} ${W_ICON(11)}</span></span></span></button>`;
 }
 const jobCard = j => { const a = db.applications.find(x => x.jobId === j.id && x.userId === db.me); return `<button class="jobc press" data-job="${j.id}"><span class="jb-ic">${ic("briefcase", 20)}</span><span class="jb-t"><span class="c">${esc(tc(j.city))} · ${cap1(fmtShort(dtOf(j.date)))}</span><b>${esc(j.title)}</b><small>${esc(j.brand)} · ${esc(j.pay)}</small></span>${a ? `<span class="chip ${a.status === "accepted" ? "st-ok" : a.status === "rejected" ? "st-can" : "st-pend"}">${a.status === "accepted" ? "SELEZIONATA" : a.status === "rejected" ? "NON SELEZ." : "CANDIDATA"}</span>` : ic("right", 16)}</button>` };
 
@@ -3709,9 +3739,10 @@ const jobCard = j => { const a = db.applications.find(x => x.jobId === j.id && x
    v7 · APP PIÙ SEMPLICE: Home leggera, Esplora (collab · eventi · lavoro),
    Ellie nell'intestazione, feedback sensoriale al tocco
    ===================================================================== */
+Object.assign(I, { note: '<path d="M5 3h14a1 1 0 0 1 1 1v11l-5 6H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M20 15h-5v6M8 8h8M8 12h5"/>' });
 Object.assign(I, { compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/>', vibe: '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>' });
 ui.xseg = "collab"; ui.xcity = "";
-const XSEG = [["collab", "spark", "Collab"], ["events", "cal", "Eventi"], ["work", "briefcase", "Lavoro"]];
+const XSEG = [["collab", "spark", "Collab"], ["events", "cal", "Eventi"], ["work", "briefcase", "Lavoro"], ["board", "note", "Bacheca"]];
 function asstBtn() { if (!botCfg().on) return ""; const n = botNews(); return `<button class="asst press" data-bot aria-label="Chiedi a ${esc(botCfg().name)}">${botAv(40)}${n ? `<span class="as-n">${n}</span>` : ""}</button>` }
 /* ---------- HOME ---------- */
 RENDER.home = el => {
@@ -3752,17 +3783,74 @@ RENDER.explore = (el, p) => {
     body = `${fe.map(x => itemCard(x.it, true, x.a)).join("")}${here.map((e, i) => itemCard(e, true) + (i === 0 && xFeed ? adFeedCard(xFeed, false, true) : "")).join("")}${!here.length ? `${xFeed ? adFeedCard(xFeed, false, true) : ""}<div class="empty"><p>Nessun evento a ${esc(tc(c))} per ora.</p></div>` : ""}
      ${other.length ? `<div class="sh"><h2>In altre città</h2></div><div class="rail stg">${other.map(e => itemCard(e)).join("")}</div>` : ""}
      <button class="btn ghost press" data-go="events" style="margin-top:16px">${ic("cal", 15)} APRI IL CALENDARIO COMPLETO</button>`;
+  } else if (seg === "board") {
+    body = boardHTML(c);
   } else {
     const jobs = db.jobs.filter(j => j.status === "published" && dtOf(j.date) >= today0()).sort((a, b) => ((b.city === c) - (a.city === c)) || (dtOf(a.date) - dtOf(b.date)));
     body = `<p class="lede" style="margin:0 0 12px">Casting, hostess, modelle e promoter. Ti candidi direttamente dall'app.</p>${jobs.map((j, i) => jobCard(j) + (i === 1 && xFeed ? `<div class="x-feed">${adFeedCard(xFeed, false, true)}</div>` : "")).join("") || '<div class="empty"><p>Nessun annuncio al momento.</p></div>'}`;
   }
   el.innerHTML = `<div class="stg">
-  <header class="hhead2"><div><p class="kick">ESPLORA</p><h1 class="h1 sm">${seg === "collab" ? "Cosa ti va di provare?" : seg === "events" ? "Le prossime serate" : "Opportunità per te"}</h1></div><div class="hh-r">${asstBtn()}</div></header>
-  <div class="srow2"><button class="search press" data-go="search">${ic("search", 18)}<span>Cerca ovunque…</span></button>${seg !== "work" ? `<button class="xm-tg press ${ui.xmap ? "on" : ""}" data-xmap aria-label="${ui.xmap ? "Vedi la lista" : "Vedi la mappa"}">${ic(ui.xmap ? "list" : "map", 20)}<small>${ui.xmap ? "Lista" : "Mappa"}</small></button>` : ""}<button class="citychip press" data-pick aria-label="Cambia città">${ic("pin", 15)}<span>${esc(tc(c))}</span></button></div>
+  <header class="hhead2"><div><p class="kick">ESPLORA</p><h1 class="h1 sm">${seg === "collab" ? "Cosa ti va di provare?" : seg === "events" ? "Le prossime serate" : seg === "board" ? "Bacheca annunci" : "Opportunità per te"}</h1></div><div class="hh-r">${asstBtn()}</div></header>
+  <div class="srow2"><button class="search press" data-go="search">${ic("search", 18)}<span>Cerca ovunque…</span></button>${!["work", "board"].includes(seg) ? `<button class="xm-tg press ${ui.xmap ? "on" : ""}" data-xmap aria-label="${ui.xmap ? "Vedi la lista" : "Vedi la mappa"}">${ic(ui.xmap ? "list" : "map", 20)}<small>${ui.xmap ? "Lista" : "Mappa"}</small></button>` : ""}<button class="citychip press" data-pick aria-label="Cambia città">${ic("pin", 15)}<span>${esc(tc(c))}</span></button></div>
   <div class="xseg" style="--xi:${si}"><span class="xseg-ind"></span>${XSEG.map(([k, i, l]) => `<button class="${k === seg ? "on" : ""}" data-xseg="${k}">${ic(i, 16)}<span>${l}</span></button>`).join("")}</div>
-  <div class="xbody" id="xbody">${ui.xmap && seg !== "work" ? xMapHTML(seg, c) : body}</div></div>`;
-  if (ui.xmap && seg !== "work") setTimeout(() => xMapInit(seg, c), 30);
+  <div class="xbody" id="xbody">${ui.xmap && !["work", "board"].includes(seg) ? xMapHTML(seg, c) : body}</div></div>`;
+  if (ui.xmap && !["work", "board"].includes(seg)) setTimeout(() => xMapInit(seg, c), 30);
+  if (seg === "board") wireBoard(el);
 };
+/* ---------- BACHECA: annunci tra ragazze, approvati dal team Elle ---------- */
+const BD_K = { casa: ["🏠", "Casa e coinquiline"], vendo: ["👠", "Vendo"], cerco: ["🔎", "Cerco"], lavoro: ["💼", "Lavoretti"], altro: ["💬", "Altro"] };
+const BD_ST = { pending: ["st-pend", "IN APPROVAZIONE"], published: ["st-ok", "ONLINE"], rejected: ["st-can", "NON APPROVATO"], closed: ["st-can", "CHIUSO"] };
+const BD_DAYS = 30, bdLive = a => a.status === "published" && Date.now() - (+a.pubAt || 0) < BD_DAYS * 864e5;
+ui.bk = "";
+function bdCard(a, mine) {
+  const u = userOf(a.userId) || { first: "Utente", last: "" }, k = BD_K[a.kind] || BD_K.altro, old = a.status === "published" && !bdLive(a), st = old ? ["st-can", "SCADUTO"] : BD_ST[a.status];
+  return `<button class="bdc press" data-bdo="${a.id}">${a.photo ? `<img src="${esc(a.photo)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="bdc-e">${k[0]}</span>`}<span class="bdc-t"><small>${esc(k[1])} · ${esc(tc(a.city))}</small><b>${esc(a.title)}</b><span>${a.price ? `<em>${esc(a.price)}</em>` : ""}${mine ? `<i class="chip ${st[0]}">${st[1]}</i>` : esc(u.first)}</span></span>${ic("right", 16)}</button>`;
+}
+function boardHTML(c) {
+  const bl = blockedSet(), all = (db.board || []).filter(a => bdLive(a) && !bl.has(a.userId) && (!ui.bk || a.kind === ui.bk)).sort((a, b) => ((b.city === c) - (a.city === c)) || (b.pubAt || 0) - (a.pubAt || 0)), mine = (db.board || []).filter(a => a.userId === db.me && a.status !== "closed");
+  return `<button class="btn press" data-bdnew style="margin:0 0 14px">${ic("add", 16)} SCRIVI UN ANNUNCIO</button>
+  <div class="tchips bdk">${[["", "Tutti"], ...Object.entries(BD_K).map(([k, v]) => [k, v[0] + " " + v[1]])].map(([k, l]) => `<button type="button" class="${ui.bk === k ? "on" : ""}" data-bdk="${k}">${l}</button>`).join("")}</div>
+  ${mine.length ? `<div class="sh"><h2>I miei annunci</h2></div>${mine.map(a => bdCard(a, true)).join("")}` : ""}
+  ${mine.length ? `<div class="sh"><h2>Dalla community</h2></div>` : ""}${all.filter(a => a.userId !== db.me).map(a => bdCard(a)).join("") || `<div class="empty"><p>Nessun annuncio per ora: scrivi tu il primo ♡</p></div>`}
+  <p class="mfoot">Gli annunci restano online ${BD_DAYS} giorni e li approva il team Elle. Incontratevi in luoghi pubblici e non inviare soldi in anticipo.</p>`;
+}
+function wireBoard(el) {
+  const on = (q, f) => el.querySelectorAll(q).forEach(b => b.onclick = e => { e.stopPropagation(); f(b.dataset) });
+  on("[data-bdnew]", () => openBoardForm()); on("[data-bdk]", d => { ui.bk = d.bdk; rerender() }); on("[data-bdo]", d => openBoardAd(d.bdo));
+}
+function openBoardForm(id) {
+  const u = me(), a = id ? db.board.find(x => x.id === id) : { kind: "vendo", title: "", text: "", price: "", city: u.city, photo: "", contact: "ig", tel: u.phone || "" }; let photo = a.photo || "";
+  openBS(id ? "Modifica annuncio" : "Nuovo annuncio", `<form id="bdF" novalidate><label class="field"><span>CATEGORIA</span><div class="selw"><select name="kind">${Object.entries(BD_K).map(([k, v]) => `<option value="${k}" ${a.kind === k ? "selected" : ""}>${v[0]} ${v[1]}</option>`).join("")}</select>${ic("down", 16)}</div></label>
+   <label class="field"><span>TITOLO</span><input name="title" maxlength="80" value="${esc(a.title)}" placeholder="Es. Cerco coinquilina zona Navigli"></label>
+   <label class="field"><span>DESCRIZIONE</span><textarea name="text" rows="4" maxlength="800" placeholder="Racconta i dettagli. Non scrivere l'indirizzo di casa.">${esc(a.text)}</textarea></label>
+   <div class="g2"><label class="field"><span>PREZZO (FACOLTATIVO)</span><input name="price" maxlength="30" value="${esc(a.price)}" placeholder="Es. 40 €"></label><label class="field"><span>CITTÀ</span><input name="city" maxlength="40" value="${esc(tc(a.city))}"></label></div>
+   <label class="bdph press"><input type="file" accept="image/*" id="bdPh" hidden><span id="bdPv">${photo ? `<img src="${esc(photo)}" alt="">` : ic("image", 22)}</span><b>${photo ? "Cambia foto" : "Aggiungi una foto"}</b></label>
+   <p class="field-l">COME TI CONTATTANO</p><label class="chk"><input type="radio" name="contact" value="ig" ${a.contact !== "wa" ? "checked" : ""}> Su Instagram · @${esc(u.ig)}</label><label class="chk"><input type="radio" name="contact" value="wa" ${a.contact === "wa" ? "checked" : ""}> Su WhatsApp <small>· il numero sarà visibile alle iscritte</small></label>
+   <label class="field" id="bdTel" ${a.contact === "wa" ? "" : "hidden"}><span>NUMERO WHATSAPP</span><input name="tel" type="tel" value="${esc(a.tel || u.phone || "")}"></label>
+   <p class="ferr" id="bdE"></p><button class="btn press" type="submit">INVIA PER APPROVAZIONE</button><p class="mfoot">Il team Elle lo controlla prima di pubblicarlo.</p></form>`, c => {
+    const F = c.querySelector("#bdF"), E = c.querySelector("#bdE"), B = F.querySelector("[type=submit]");
+    F.querySelectorAll("[name=contact]").forEach(r => r.onchange = () => c.querySelector("#bdTel").hidden = F.contact.value !== "wa");
+    c.querySelector("#bdPh").onchange = async e => { const f = e.target.files[0]; if (!f) return; B.disabled = true; try { photo = await readImage(f, 1000); c.querySelector("#bdPv").innerHTML = `<img src="${esc(photo)}" alt="">` } catch (x) { E.textContent = "Foto non caricata, riprova." } B.disabled = false };
+    F.onsubmit = async e => {
+      e.preventDefault(); const d = Object.fromEntries(new FormData(F)); if (d.title.trim().length < 3) { E.textContent = "Scrivi un titolo."; return } if (d.text.trim().length < 5) { E.textContent = "Aggiungi una breve descrizione."; return } if (d.contact === "wa" && waNum(d.tel).length < 8) { E.textContent = "Controlla il numero WhatsApp."; return }
+      const x = { ...a, id: a.id || uid("bd"), userId: u.id, kind: d.kind, title: d.title.trim(), text: d.text.trim(), price: d.price.trim(), city: cityNorm(d.city) || u.city, photo, contact: d.contact, tel: d.contact === "wa" ? d.tel.trim() : "", status: "pending", created: a.created || Date.now(), updated: Date.now() }; delete x.pubAt; delete x.why;
+      db.board = db.board || []; const i = db.board.findIndex(o => o.id === x.id); if (i < 0) db.board.unshift(x); else db.board[i] = x; persist(); B.disabled = true;
+      if (CLOUD.on) { const er = (await cloudPushNow()).find(o => o.coll === "board" && o.id === x.id); if (er) { E.textContent = er.it; B.disabled = false; if (i < 0) db.board = db.board.filter(o => o.id !== x.id); return } }
+      closeBS(); toast("Inviato ♡ ti avvisiamo quando è online"); rerender();
+    };
+  });
+}
+function openBoardAd(id) {
+  const a = (db.board || []).find(x => x.id === id); if (!a) return; const u = userOf(a.userId) || { first: "Utente", last: "", ig: "" }, k = BD_K[a.kind] || BD_K.altro, mine = a.userId === db.me;
+  openBS(a.title, `${a.photo ? `<img class="bd-img" src="${esc(a.photo)}" alt="" onerror="this.remove()">` : ""}<p class="kick">${k[0]} ${esc(k[1].toUpperCase())} · ${esc(tc(a.city))}</p>${a.price ? `<p class="bd-pr">${esc(a.price)}</p>` : ""}<p class="prose pre">${esc(a.text)}</p><div class="paym">${avatar(u, 40)}<span><b>${esc(u.first)}</b><small>${a.pubAt ? "Pubblicato il " + new Date(a.pubAt).toLocaleDateString("it-IT") : "Non ancora online"}</small></span></div>
+   ${mine ? `${a.status === "rejected" && a.why ? `<p class="lede">Il team Elle: ${esc(a.why)}</p>` : ""}<button class="btn press" id="bdEd">MODIFICA</button><button class="btn ghost press" id="bdCl">${a.status === "published" ? "SEGNA COME CONCLUSO" : "ELIMINA"}</button>`
+      : `<a class="btn press" href="${a.contact === "wa" && a.tel ? waTo(a.tel, `Ciao ${u.first}, ti scrivo per l'annuncio “${a.title}” su Elle ♡`) : u.ig ? "https://ig.me/m/" + encodeURIComponent(igClean(u.ig)) : "#"}" target="_blank" rel="noopener noreferrer">${ic(a.contact === "wa" ? "wa" : "ig", 16)} CONTATTA ${esc(u.first.toUpperCase())}</a><button class="btn ghost press" id="bdRp">${ic("shield", 14)} SEGNALA</button><p class="mfoot">Incontratevi in luoghi pubblici e non inviare soldi in anticipo.</p>`}`, c => {
+    const g = q => c.querySelector(q);
+    if (g("#bdEd")) g("#bdEd").onclick = () => openBoardForm(a.id);
+    if (g("#bdCl")) g("#bdCl").onclick = async () => { if (a.status === "published") a.status = "closed"; else db.board = db.board.filter(x => x.id !== a.id); persist(); closeBS(); if (CLOUD.on) await cloudPushNow(); toast("Fatto ✓"); rerender() };
+    if (g("#bdRp")) g("#bdRp").onclick = () => { db.reports.unshift({ id: uid("rp"), by: db.me, user: a.userId, ad: a.id, reason: `Annuncio in bacheca: ${a.title}`, at: Date.now(), status: "open" }); persist(); closeBS(); toast("Grazie, il team Elle verifica la segnalazione") };
+  });
+}
 /* scorciatoie e segmenti */
 S("app").addEventListener("click", e => {
   const b = e.target.closest("[data-xseg],[data-bot],[data-sensset]"); if (!b) return; e.stopPropagation(); if (b.dataset.sensset !== undefined) return openSensSheet();
@@ -3878,7 +3966,7 @@ function xmLocate() {
   navigator.geolocation.getCurrentPosition(p => { XM.me = [p.coords.latitude, p.coords.longitude]; feel("ok"); xmShowMe(true) }, () => toast("Posizione non disponibile: attivala nelle impostazioni del telefono"), { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 });
 }
 function openDirections(id) {
-  const it = itemOf(id); if (!it) return;
+  const [iid, pl] = String(id).split("|"), it = atPlace(itemOf(iid), { place: +pl || 1 }); if (!it) return;
   if (isSecret(it) && !myActive(it.id)) return toast("La location viene svelata alle iscritte");
   const g = geoOf(it), q = `${it.venue}, ${it.address}, ${tc(it.city)}`, dest = g ? `${g[0]},${g[1]}` : q;
   const gm = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`, am = `https://maps.apple.com/?daddr=${encodeURIComponent(dest)}&q=${encodeURIComponent(it.venue)}`, wz = g ? `https://waze.com/ul?ll=${g[0]},${g[1]}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`;
@@ -3958,7 +4046,8 @@ RENDER.item = (el, p) => {
     ${it.mode === "oneshot" ? `<div class="irow"><span class="cic">${ic("cal", 18)}</span><span><b>${s ? cap1(fmtDay(s)) : "Data da definire"}</b>${s ? `${it.time}${it.dur ? " – " + hhmm(itEnd(it)) : ""} · ${countdown(s)}` : ""}</span>${s ? `<button class="lnk" data-ics="${it.id}">+ CALENDARIO</button>` : ""}</div>`
       : `<div class="irow"><span class="cic">${ic("clock", 18)}</span><span><b>Scegli giorno e orario</b>${freeSlots.length ? `${freeSlots.length} slot liberi · ${days7} ${days7 === 1 ? "giorno" : "giorni"} disponibili questa settimana` : "Nuove date in arrivo"}</span></div>`}
     <div class="irow"><span class="cic">${ic("pin", 18)}</span><span><b>${esc(it.venue)}</b>${esc(it.address)}</span>${secret ? "" : `<button class="lnk dirbtn press" data-dir="${it.id}">${ic("route", 13)} INDICAZIONI</button>`}</div>
-    <div class="irow"><span class="cic">${ic("ticket", 18)}</span><span><b>${priceHTML(it, u.tier)}</b>${freeFor(it, u.tier) ? "Incluso nella tua membership" : basePrice(it) <= 0 ? "Nessun costo" : it.freeFor ? `Gratis per le abbonate ${TIER_S[it.freeFor]}${it.freeFor === "silver" ? " e Gold" : ""}` : ev ? "Prezzo in base al tuo livello" : "Ticket Elle, pagamento sicuro nell'app"}</span></div>
+    ${twoPl(it) ? `<div class="irow"><span class="cic">${ic("pin", 18)}</span><span><b>${esc(it.venue2 || it.venue)}</b>${esc(it.address2)}<br><small>Seconda sede: scegli dove andare quando prenoti</small></span><button class="lnk dirbtn press" data-dir="${it.id}|2">${ic("route", 13)} INDICAZIONI</button></div>` : ""}
+    <div class="irow"><span class="cic">${ic("ticket", 18)}</span><span><b>${priceHTML(it, u.tier)}</b>${hasBal(it) ? "Acconto nell'app, saldo direttamente in struttura" : freeFor(it, u.tier) ? "Incluso nella tua membership" : basePrice(it) <= 0 ? "Nessun costo" : it.freeFor ? `Gratis per le abbonate ${TIER_S[it.freeFor]}${it.freeFor === "silver" ? " e Gold" : ""}` : ev ? "Prezzo in base al tuo livello" : "Ticket Elle, pagamento sicuro nell'app"}</span></div>
     <div class="irow"><span class="cic wc">${W_ICON(16)}</span><span><b>+${it.wells} Wells</b>Accreditati dopo la tua partecipazione</span></div>
     ${it.booking === "request" ? `<div class="irow"><span class="cic">${ic("shield", 18)}</span><span><b>Su richiesta</b>Invii la richiesta, il team Elle conferma la prenotazione</span></div>` : ""}
    </div>
@@ -3968,7 +4057,7 @@ RENDER.item = (el, p) => {
    ${it.presale && new Date() < new Date(it.presale) ? `<div class="presale">${ic("star", 18)}<span><b>Prevendita Gold attiva.</b> Apertura a tutte dal ${new Date(it.presale).getDate()} ${MONL[new Date(it.presale).getMonth()]}.</span></div>` : ""}
    ${!secret ? `<div class="mapbox box"><iframe loading="lazy" title="Mappa" src="${mapsEmbed(q)}" referrerpolicy="no-referrer-when-downgrade"></iframe><span class="map-fb">${ic("pin", 22)}<b>${esc(it.venue)}</b><small>${esc(it.address)}</small></span></div>` : ""}
    <div class="sh"><h2>${ev ? "L'evento" : "La collaborazione"}</h2></div><p class="prose pre">${esc(it.desc)}</p>
-   ${it.mode === "slots" && it.treatments.length ? `<div class="sh"><h2>${it.treatments.length > 1 ? "Trattamenti" : "Cosa include"}</h2></div><div class="box trlist">${it.treatments.map(t => `<div class="trow"><span><b>${esc(t.name)}</b><small>${t.dur} min</small></span><em>${+t.price > 0 ? (freeFor(it, u.tier) ? "Incluso" : eur(t.price)) : "Gratis"}</em></div>`).join("")}</div>` : ""}
+   ${it.mode === "slots" && it.treatments.length ? `<div class="sh"><h2>${it.treatments.length > 1 ? "Trattamenti" : "Cosa include"}</h2></div><div class="box trlist">${it.treatments.map(t => `<div class="trow"><span><b>${esc(t.name)}</b><small>${t.dur} min${+t.bal > 0 ? ` · acconto ${unitPrice(it, u.tier, t) > 0 ? eur(unitPrice(it, u.tier, t)) : "incluso"} + saldo ${eur(t.bal)} in struttura` : ""}</small></span><em>${+t.bal > 0 ? `${+t.listPrice > totPrice(it, u.tier, t) ? `<s>${eur(t.listPrice)}</s> ` : ""}${eur(totPrice(it, u.tier, t))}` : +t.price > 0 ? (freeFor(it, u.tier) ? "Incluso" : eur(t.price)) : "Gratis"}</em></div>`).join("")}</div>` : ""}
    ${it.incl && it.incl.length ? `<div class="box rbox" style="margin-top:14px"><p class="boxh">COSA È INCLUSO</p>${blist(it.incl)}</div>` : ""}
    ${it.program && it.program.length ? `<div class="sh"><h2>Programma</h2></div><ul class="prog">${it.program.map(([t, l]) => `<li><b>${esc(t)}</b>${esc(l)}</li>`).join("")}</ul>` : ""}
    ${tiers.length ? `<div class="sh"><h2>Prezzi</h2><span class="kick">TU: ${TIER_L[u.tier].toUpperCase()}</span></div><div class="box ptable">${tiers.map(([k, l]) => `<div class="row ${myRow === k ? "me" : ""}"><span>${l}</span><b>${eur(unitPrice(it, k))}</b></div>`).join("")}</div>` : ""}
@@ -3987,7 +4076,7 @@ RENDER.item = (el, p) => {
 function ctaBar(it) {
   const u = me(), mine = myActive(it.id);
   if (mine && it.mode === "oneshot") return `<span class="p"><small>${mine.status === "pending" ? "RICHIESTA INVIATA" : "SEI IN LISTA ✓"}</small><b>${mine.status === "pending" ? "In attesa di conferma" : "Prenotata"}</b></span><button class="btn press done" data-ptab="book">VEDI</button>`;
-  const rc = reqCheck(it, u); if (rc && !rc.ok && !mine) return `<span class="p"><small>ESCLUSIVA · ${esc(reqLabel(it))}</small><b>${rc.r.some(x => x.k === "f" && !x.ok && u.followers == null) ? "Da verificare" : "Non idonea"}</b></span><button class="btn press" data-reqver="${it.id}">VERIFICA</button>`;
+  const rc = reqCheck(it, u); if (rc && !rc.ok && !mine) return `<span class="p"><small>${it.exclusive ? "ESCLUSIVA · " : ""}${esc(reqLabel(it))}</small><b>${rc.r.some(x => x.k === "f" && !x.ok && u.followers == null) || rc.r.some(x => x.k === "ig" && !x.ok) ? "Da verificare" : "Non idonea"}</b></span>${rc.r.some(x => !x.ok && x.k !== "a") ? `<button class="btn press" data-reqver="${it.id}">VERIFICA</button>` : `<button class="btn press" disabled>${ic("lock", 15)}</button>`}`;
   if (!canAccess(it, u.tier)) return `<span class="p"><small>${it.access === "gold" ? "GOLD ONLY" : "RISERVATA " + TIER_S[it.access].toUpperCase() + "+"}</small><b>Sblocca con ${TIER_S[it.access]}</b></span><button class="btn press" data-go="membership">SCOPRI</button>`;
   if (it.presale && new Date() < new Date(it.presale) && u.tier !== "gold") { const d = new Date(it.presale); return `<span class="p"><small>PREVENDITA GOLD</small><b>Per tutte dal ${d.getDate()} ${MON[d.getMonth()]}</b></span><button class="btn press" data-go="membership">DIVENTA GOLD</button>` }
   if (it.mode === "oneshot" && leftOne(it) <= 0) return `<span class="p"><small>SOLD OUT</small><b>Posti esauriti</b></span><button class="btn press" data-notif-me>AVVISAMI</button>`;
@@ -4087,33 +4176,34 @@ function openBooking(id) {
   const it = itemOf(id), u = me(); if (!it) return;
   if (!canAccess(it, u.tier)) { go("membership"); return }
   const rq = reqCheck(it, u); if (rq && !rq.ok) { askFollowerCheck(it.id); return }
-  const B = { tr: it.mode === "slots" ? (it.treatments[0] || null) : null, date: "", time: "", qty: 1, save: true, cp: "" };
+  const B = { tr: it.mode === "slots" ? (it.treatments[0] || null) : null, date: "", time: "", qty: 1, save: true, cp: "", place: 1 };
   const cpCtx = { scope: isEvent(it) ? "event" : "collab", itemId: it.id };
   const req = it.booking === "request" || (CLOUD.on && !CLOUD.stripe && basePrice(it) > 0 && !freeFor(it, u.tier));
-  const freeDays = () => { const m = {}; futureSlots(it).forEach(s => { if (s.left > 0) m[s.date] = (m[s.date] || 0) + s.left }); return m };
+  const freeDays = () => { const m = {}; futureSlots(it, null, twoPl(it) ? B.place : 0).forEach(s => { if (s.left > 0) m[s.date] = (m[s.date] || 0) + s.left }); return m };
   if (it.mode === "slots") { const fd = Object.keys(freeDays()).sort(); B.date = fd[0] || "" }
   const maxQ = () => it.mode === "oneshot" ? Math.max(1, Math.min(it.maxQty || 1, leftOne(it))) : 1;
 
   const draw = () => {
-    const unit = unitPrice(it, u.tier, B.tr), base = basePrice(it, B.tr), gross = Math.round(unit * B.qty * 100) / 100, cpn = cpOf(B.cp), disc = cpn && cpFits(cpn, cpCtx) ? cpDiscount(cpn, gross) : 0, tot = Math.round((gross - disc) * 100) / 100, paid = tot > 0, LP = listOf(it, B.tr);
+    const unit = unitPrice(it, u.tier, B.tr), base = basePrice(it, B.tr), gross = Math.round(unit * B.qty * 100) / 100, cpn = cpOf(B.cp), disc = cpn && cpFits(cpn, cpCtx) ? cpDiscount(cpn, gross) : 0, tot = Math.round((gross - disc) * 100) / 100, paid = tot > 0, LP = listOf(it, B.tr), BL = balOf(it, B.tr);
     const fd = freeDays(), days = Object.keys(fd).sort().slice(0, 21);
     const times = it.mode === "slots" && B.date ? (it.slots[B.date] || []).slice().sort().filter(t => dtOf(B.date, t) > new Date()) : [];
     const ready = it.mode === "oneshot" || (B.tr && B.date && B.time);
-    let h = `<div class="bk-ev"><span class="evph" style="background:${coverStyle(it)}">${coverHTML(it, 22)}</span><span><b>${esc(it.title)}</b><small>${esc(it.venue)} · ${esc(tc(it.city))}</small></span></div>`;
+    let h = `<div class="bk-ev"><span class="evph" style="background:${coverStyle(it)}">${coverHTML(it, 22)}</span><span><b>${esc(it.title)}</b><small>${esc(atPlace(it, B).venue)} · ${esc(tc(it.city))}</small></span></div>`;
     if (it.mode === "slots") {
+      if (twoPl(it)) h += `<p class="field-l">SEDE</p><div class="plsel">${[1, 2].map(n => `<button type="button" class="${B.place === n ? "on" : ""}" data-bpl="${n}">${ic("pin", 15)}<span><b>${esc(n === 1 ? it.venue : it.venue2 || it.venue)}</b><small>${esc(n === 1 ? it.address : it.address2)}</small></span></button>`).join("")}</div>`;
       if (it.treatments.length > 1) h += `<label class="field"><span>1 · TRATTAMENTO</span><div class="selw"><select id="bkTr">${it.treatments.map(t => `<option value="${t.id}" ${B.tr && B.tr.id === t.id ? "selected" : ""}>${esc(t.name)} · ${t.dur} min · ${+t.price > 0 ? (freeFor(it, u.tier) ? "incluso" : eur(t.price)) : "gratis"}</option>`).join("")}</select>${ic("down", 16)}</div></label>`;
       else if (B.tr) h += `<div class="bk-row"><span><b>${esc(B.tr.name)}</b><small>${B.tr.dur} min</small></span></div>`;
       h += `<p class="field-l">${it.treatments.length > 1 ? "2" : "1"} · GIORNO</p>`;
       h += days.length ? `<div class="dstrip in-sheet">${days.map(k => { const d = dtOf(k); return `<button type="button" class="dchip has ${B.date === k ? "on" : ""}" data-bd="${k}"><small>${DOW[d.getDay()].toUpperCase()}</small><b>${d.getDate()}</b><small class="mm">${MON[d.getMonth()]}</small></button>` }).join("")}</div>` : `<p class="lede">Nessuna disponibilità al momento.</p>`;
-      if (B.date) h += `<p class="field-l">${it.treatments.length > 1 ? "3" : "2"} · ORARIO · ${cap1(fmtDay(dtOf(B.date)))}</p><div class="tgrid">${times.map(t => { const l = slotLeft(it, B.date, t); return `<button type="button" class="tslot ${B.time === t ? "on" : ""}" data-bt="${t}" ${l <= 0 ? "disabled" : ""}><b>${t}</b><small>${l <= 0 ? "pieno" : l === 1 ? "1 posto" : l + " posti"}</small></button>` }).join("")}</div>`;
+      if (B.date) h += `<p class="field-l">${it.treatments.length > 1 ? "3" : "2"} · ORARIO · ${cap1(fmtDay(dtOf(B.date)))}</p>${(() => { const g = L => `<div class="tgrid">${L.map(t => { const l = slotLeft(it, B.date, t, B.place); return `<button type="button" class="tslot ${B.time === t ? "on" : ""}" data-bt="${t}" ${l <= 0 ? "disabled" : ""}><b>${t}</b><small>${l <= 0 ? "pieno" : l === 1 ? "1 posto" : l + " posti"}</small></button>` }).join("")}</div>`, a = times.filter(t => t >= "11:30" && t < "16:30"), z = times.filter(t => t >= "18:00"), o = times.filter(t => !a.includes(t) && !z.includes(t)); return it.cat === "FOOD & DRINK" && a.length && z.length ? `${o.length ? g(o) : ""}<p class="mealh">Pranzo</p>${g(a)}<p class="mealh">Cena</p>${g(z)}` : g(times) })()}`;
     } else {
       const s = itStart(it);
       h += `<div class="bk-row"><span><b>${cap1(fmtDay(s))} · ${it.time}</b><small>${unit > 0 ? eur(unit) + " a persona" : basePrice(it) > 0 ? "Incluso nella tua membership" : "Ingresso gratuito"}</small></span>${maxQ() > 1 ? `<div class="step2"><button type="button" data-q="-1" aria-label="Meno" ${B.qty <= 1 ? "disabled" : ""}>−</button><span>${B.qty}</span><button type="button" data-q="1" aria-label="Più" ${B.qty >= maxQ() ? "disabled" : ""}>+</button></div>` : ""}</div>`;
     }
     if (ready) {
-      h += `<div class="sum">${LP > base ? `<div class="sumr lp"><span>Valore dell'esperienza</span><span><s>${eur(LP * B.qty)}</s></span></div>` : ""}${base > 0 ? `<div class="sumr"><span>${B.qty} × ${esc(B.tr ? B.tr.name : isEvent(it) ? "biglietto" : "ticket Elle")}</span><span>${eur(base * B.qty)}</span></div>` : ""}${base > 0 && unit < base ? `<div class="sumr disc"><span>${freeFor(it, u.tier) ? "Incluso " + TIER_L[u.tier] : "Sconto " + TIER_L[u.tier]}</span><span>−${eur((base - unit) * B.qty)}</span></div>` : ""}${disc > 0 ? `<div class="sumr disc"><span>Coupon ${esc(cpn.code)}</span><span>−${eur(disc)}</span></div>` : ""}<div class="sumr tot"><span>Totale</span><span>${paid ? eur(tot) : "Gratis"}</span></div>${LP > 0 && LP * B.qty > tot ? `<div class="sumr sav"><span>Risparmi con Elle</span><span>${eur(LP * B.qty - tot)}</span></div>` : ""}<div class="sumr wl"><span>Wells alla partecipazione</span><span>+${it.wells} W</span></div></div>`;
+      h += `<div class="sum">${LP > base + BL ? `<div class="sumr lp"><span>${BL > 0 ? "Prezzo pieno senza Elle" : "Valore dell'esperienza"}</span><span><s>${eur(LP * B.qty)}</s></span></div>` : ""}${base > 0 ? `<div class="sumr"><span>${B.qty} × ${esc(B.tr ? B.tr.name : isEvent(it) ? "biglietto" : "ticket Elle")}</span><span>${eur(base * B.qty)}</span></div>` : ""}${base > 0 && unit < base ? `<div class="sumr disc"><span>${freeFor(it, u.tier) ? "Incluso " + TIER_L[u.tier] : "Sconto " + TIER_L[u.tier]}</span><span>−${eur((base - unit) * B.qty)}</span></div>` : ""}${disc > 0 ? `<div class="sumr disc"><span>Coupon ${esc(cpn.code)}</span><span>−${eur(disc)}</span></div>` : ""}<div class="sumr tot"><span>${BL > 0 ? "Acconto nell'app" : "Totale"}</span><span>${paid ? eur(tot) : BL > 0 ? "0 €" : "Gratis"}</span></div>${BL > 0 ? `<div class="sumr"><span>Saldo da pagare in struttura</span><span>${eur(BL)}</span></div>` : ""}${LP > 0 && LP * B.qty > tot + BL ? `<div class="sumr sav"><span>Risparmi con Elle</span><span>${eur(LP * B.qty - tot - BL)}</span></div>` : ""}<div class="sumr wl"><span>Wells alla partecipazione</span><span>+${it.wells} W</span></div></div>`;
       if (gross > 0) h += `<button class="cprow press" data-bcp>${ic("coupon", 18)}<span>${cpn ? `<b>${esc(cpn.code)}</b> · ${esc(cpLabel(cpn))}` : `Hai un coupon? <small>${myCoupons().filter(c => cpFits(c, cpCtx)).length} disponibili</small>`}</span>${ic("right", 15)}</button>`;
-      if (paid) h += u.card ? `<div class="paym">${ic("card", 20)}<span><b>${esc(u.card.brand)} •••• ${esc(u.card.last4)}</b><small>Carta salvata in modo sicuro su Stripe</small></span><span class="chip st-ok">PREDEFINITA</span></div>`
+      if (paid && !(CLOUD.on && !CLOUD.stripe)) h += u.card ? `<div class="paym">${ic("card", 20)}<span><b>${esc(u.card.brand)} •••• ${esc(u.card.last4)}</b><small>Carta salvata in modo sicuro su Stripe</small></span><span class="chip st-ok">PREDEFINITA</span></div>`
         : `<div class="paym">${ic("lock", 20)}<span><b>Pagamento con Stripe</b><small>Al primo acquisto inserisci la carta nella pagina sicura di Stripe</small></span></div><label class="chk"><input type="checkbox" id="bkSave" ${B.save ? "checked" : ""}> Salva la carta per i prossimi acquisti</label>`;
       h += `<button class="btn press ${paid && !req ? "stripe-btn" : ""}" id="bkGo">${req ? `${ic("shield", 15)} INVIA RICHIESTA` : paid ? `${ic("lock", 15)} PAGA ${eur(tot)}` : "CONFERMA PRENOTAZIONE"}</button>`;
       h += `<p class="secure">${req ? (paid ? `Nessun addebito ora: paghi ${eur(tot)} solo se il team Elle conferma` : "Il team Elle conferma la richiesta con una notifica") : paid ? `${ic("lock", 13)} Pagamento sicuro con Stripe · carte, Apple Pay, Google Pay` : "Conferma immediata · QR nel tuo profilo"}</p>`;
@@ -4125,6 +4215,7 @@ function openBooking(id) {
     const re = () => { bsRefresh(draw()); wire(S("bsC")) };
     const tr = c.querySelector("#bkTr"); if (tr) tr.onchange = () => { B.tr = it.treatments.find(t => t.id === tr.value); re() };
     c.querySelectorAll("[data-bd]").forEach(b => b.onclick = () => { B.date = b.dataset.bd; B.time = ""; re(); const t = S("bsC").querySelector(".tgrid"); if (t) t.scrollIntoView({ behavior: "smooth", block: "nearest" }) });
+    c.querySelectorAll("[data-bpl]").forEach(b => b.onclick = () => { B.place = +b.dataset.bpl; B.time = ""; const fd = Object.keys(freeDays()).sort(); if (!fd.includes(B.date)) B.date = fd[0] || ""; re() });
     c.querySelectorAll("[data-bt]").forEach(b => b.onclick = () => { B.time = b.dataset.bt; re(); const g = S("bkGo"); if (g) g.scrollIntoView({ behavior: "smooth", block: "nearest" }) });
     c.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { B.qty = Math.max(1, Math.min(maxQ(), B.qty + (+b.dataset.q))); re() });
     const sv = c.querySelector("#bkSave"); if (sv) sv.onchange = () => B.save = sv.checked;
@@ -4135,16 +4226,16 @@ function openBooking(id) {
   const submit = async c => {
     const unit = unitPrice(it, u.tier, B.tr), gross = Math.round(unit * B.qty * 100) / 100, cpn = cpOf(B.cp), disc = cpn && cpFits(cpn, cpCtx) ? cpDiscount(cpn, gross) : 0, tot = Math.round((gross - disc) * 100) / 100;
     const date = it.mode === "slots" ? B.date : it.date, time = it.mode === "slots" ? B.time : it.time;
-    if (it.mode === "slots" && slotLeft(it, date, time) <= 0) { toast("Questo orario non è più disponibile"); bsRefresh(draw()); wire(S("bsC")); return }
+    if (it.mode === "slots" && slotLeft(it, date, time, B.place) <= 0) { toast("Questo orario non è più disponibile"); bsRefresh(draw()); wire(S("bsC")); return }
     if (tot > 0 && !req && STRIPE_CONFIG.checkoutEndpoint) {
-      try { const j = await stripeCheckout({ kind: "booking", itemId: it.id, date, time, treatmentId: B.tr ? B.tr.id : "", qty: B.qty, coupon: cpn && disc > 0 ? cpn.id : "", saveCard: B.save }); if (j && j.url) { location.href = j.url; return } if (j && j.error) { toast(j.error); return } } catch (x) { }
+      try { const j = await stripeCheckout({ kind: "booking", itemId: it.id, date, time, treatmentId: B.tr ? B.tr.id : "", qty: B.qty, place: B.place, coupon: cpn && disc > 0 ? cpn.id : "", saveCard: B.save }); if (j && j.url) { location.href = j.url; return } if (j && j.error) { toast(j.error); return } } catch (x) { }
       toast("Pagamento non disponibile, riprova"); return;
     }
     c.classList.remove("still");
     c.innerHTML = `<div class="proc"><div class="spin ${tot > 0 && !req ? "" : "wine"}"></div><b>${req ? "Invio richiesta…" : tot > 0 ? "Pagamento in corso…" : "Conferma in corso…"}</b><small>${tot > 0 && !req ? "Connessione sicura a Stripe" : "Stiamo riservando il tuo posto"}</small></div>`;
     await wait(1400);
     if (tot > 0 && !u.card && B.save) u.card = { brand: "Visa", last4: "4242", demo: 1 };
-    const b = { id: uid("b"), code: newCode(), itemId: it.id, userId: u.id, date, time, treatmentId: B.tr ? B.tr.id : "", qty: B.qty, amount: tot, status: req ? "pending" : "confirmed", created: Date.now(), presence: false, wells: 0 };
+    const b = { id: uid("b"), code: newCode(), itemId: it.id, userId: u.id, date, time, treatmentId: B.tr ? B.tr.id : "", qty: B.qty, place: B.place, bal: balOf(it, B.tr), amount: tot, status: req ? "pending" : "confirmed", created: Date.now(), presence: false, wells: 0 };
     db.bookings.push(b); adConvert(it.id, u.id, tot); if (disc > 0) { cpUse(cpn, disc, b.id); b.coupon = cpn.code }
     if (!req && tot > 0) addPayment(u.id, tot, it.title + (B.tr && it.treatments.length > 1 ? " · " + B.tr.name : ""), b.id);
     if (!req) notify(u.id, "Prenotazione confermata ✓", `${it.title} · ${cap1(fmtShort(dtOf(date, time)))} alle ${time}`, { type: "booking" });
@@ -4163,13 +4254,13 @@ function openBooking(id) {
 
 /* card prenotazione con QR */
 function bookingCard(b, compact) {
-  const it = itemOf(b.itemId); if (!it) return "";
+  const it = atPlace(itemOf(b.itemId), b); if (!it) return "";
   const s = dtOf(b.date, b.time), tr = (it.treatments || []).find(t => t.id === b.treatmentId), future = s > new Date();
   const within24 = future && s - new Date() < 26 * 36e5;
   const canCancel = ["pending", "confirmed"].includes(b.status) && future;
   return `<div class="ticket ${b.status}"><div class="tk-top"><span class="evph" style="background:${coverStyle(it)}">${coverHTML(it, 20)}</span><span><small class="c">${esc(tc(it.city))} · ${cap1(fmtDay(s))}</small><b>${esc(it.title)}</b><small>${b.time}${tr && it.treatments.length > 1 ? " · " + esc(tr.name) : ""} · ${esc(it.venue)}</small></span></div>
   <div class="tk-cut"></div>
-  <div class="tk-b">${b.status === "pending" ? `<div class="qr wait">${ic("clock", 34)}<small>In attesa di conferma</small></div>` : `<div class="qr" aria-label="QR code">${qrSvg(b.code + "|" + b.itemId)}</div>`}<div><p class="kick">INTESTATA A</p><p class="tk-n">${esc(userOf(b.userId).first + " " + userOf(b.userId).last)}</p><p class="kick" style="margin-top:8px">${b.qty > 1 ? b.qty + " INGRESSI · " : ""}${b.amount ? eur(b.amount) : "GRATIS"}</p><p class="tk-code">${b.code}</p>${statusChip(b)}${b.presence && ["confirmed"].includes(b.status) ? ' <span class="chip st-ok">PRESENZA ✓</span>' : ""}</div></div>
+  <div class="tk-b">${b.status === "pending" ? `<div class="qr wait">${ic("clock", 34)}<small>In attesa di conferma</small></div>` : `<div class="qr" aria-label="QR code">${qrSvg(b.code + "|" + b.itemId)}</div>`}<div><p class="kick">INTESTATA A</p><p class="tk-n">${esc(userOf(b.userId).first + " " + userOf(b.userId).last)}</p><p class="kick" style="margin-top:8px">${b.qty > 1 ? b.qty + " INGRESSI · " : ""}${b.amount ? (+b.bal ? "ACCONTO " : "") + eur(b.amount) : +b.bal ? "" : "GRATIS"}${+b.bal ? `${b.amount ? " · " : ""}SALDO ${eur(b.bal)} IN STRUTTURA` : ""}</p><p class="tk-code">${b.code}</p>${statusChip(b)}${b.presence && ["confirmed"].includes(b.status) ? ' <span class="chip st-ok">PRESENZA ✓</span>' : ""}</div></div>
   ${compact ? "" : `${within24 && b.status === "confirmed" && !b.presence ? `<button class="presence press" data-presence="${b.id}">${ic("check", 16)} CONFERMO LA MIA PRESENZA</button>` : ""}<div class="tk-act">${[liveAvailable(b) ? ["live", "nav", "Mappa", "tk-live"] : null, ["confirmed", "pending"].includes(b.status) && future ? ["wallet", "wallet", "Wallet"] : null, ["icsb", "cal", "Agenda"], canCancel ? ["cancel", "x", "Annulla", "tk-no"] : null, ["item", "right", "Dettagli", "", it.id]].filter(Boolean).map(([k, i_, l, cl, v]) => `<button class="tka press ${cl || ""}" data-${k}="${v || b.id}"><span class="tka-i">${ic(i_, 17)}</span><span class="tka-l">${l}</span></button>`).join("")}</div>`}</div>`;
 }
 function openCancel(bid) {
@@ -4205,34 +4296,46 @@ const linkBase = () => location.href.split("#")[0];
 const listOf = (it, tr) => it.mode === "slots" ? +((tr || (it.treatments || [])[0] || {}).listPrice || 0) : +(it.listPrice || 0);
 function minList(it) { if (it.mode === "slots") { const t = (it.treatments || []).filter(x => +x.listPrice > 0); return t.length ? Math.min(...t.map(x => +x.listPrice)) : 0 } return +it.listPrice || 0 }
 const offPct = (list, pay) => list > 0 && pay < list ? Math.round((1 - pay / list) * 100) : 0;
-function offBadge(it, tier) { const L = minList(it), p = it.mode === "slots" ? Math.min(...(it.treatments || []).map(t => unitPrice(it, tier, t))) : unitPrice(it, tier); const o = offPct(L, isFinite(p) ? p : 0); return o >= 5 ? `<span class="offb">−${o}%</span>` : "" }
+function offBadge(it, tier) { const L = minList(it), p = it.mode === "slots" ? Math.min(...(it.treatments || []).map(t => totPrice(it, tier, t))) : unitPrice(it, tier); const o = offPct(L, isFinite(p) ? p : 0); return o >= 5 ? `<span class="offb">−${o}%</span>` : "" }
 function compareHTML(it, u) {
   const rows = it.mode === "slots" ? (it.treatments || []).filter(t => +t.listPrice > 0) : (+it.listPrice > 0 ? [null] : []);
   if (!rows.length) return "";
   const tiers = [["none", "Standard"], ["ellina", "Ellina"], ["silver", "Silver"], ["gold", "Gold"]];
-  const mine = t => unitPrice(it, u.tier, t), L0 = rows[0] ? +rows[0].listPrice : +it.listPrice, p0 = mine(rows[0]), sav = Math.max(0, L0 - p0);
+  const mine = t => unitPrice(it, u.tier, t) + (t ? balOf(it, t) : 0), L0 = rows[0] ? +rows[0].listPrice : +it.listPrice, p0 = mine(rows[0]), sav = Math.max(0, L0 - p0);
   return `<div class="cmpbox box"><div class="cmp-h"><span><small>PREZZO AL PUBBLICO</small><s>${eur(L0)}</s></span>${ic("right", 18)}<span><small>${u.tier === "none" ? "CON ELLE" : "CON LA TUA " + esc(TIER_S[u.tier]).toUpperCase()}</small><b>${p0 > 0 ? eur(p0) : "Gratis"}</b></span><em>−${offPct(L0, p0) || 100}%</em></div>
    <p class="cmp-sav">${ic("sparkle", 13)} Risparmi <b>${eur(sav)}</b>${rows.length > 1 ? " sul primo trattamento" : ""}</p>
    <div class="cmp-t"><div class="cmp-r hd"><span>${rows.length > 1 ? "Trattamento" : "Livello"}</span>${rows.length > 1 ? "<span>Listino</span><span>Per te</span>" : "<span>Prezzo</span><span>Risparmio</span>"}</div>
    ${rows.length > 1 ? rows.map(t => `<div class="cmp-r"><span>${esc(t.name)}</span><span><s>${eur(t.listPrice)}</s></span><span><b>${mine(t) > 0 ? eur(mine(t)) : "Gratis"}</b></span></div>`).join("")
-      : tiers.map(([k, l]) => { const p = unitPrice(it, k, rows[0]); return `<div class="cmp-r ${(u.tier === k || (u.tier === "none" && k === "none")) ? "me" : ""}"><span>${l}${u.tier === k ? " · tu" : ""}</span><span><b>${p > 0 ? eur(p) : "Gratis"}</b></span><span>−${eur(Math.max(0, L0 - p))}</span></div>` }).join("")}</div></div>`;
+      : tiers.map(([k, l]) => { const p = unitPrice(it, k, rows[0]) + (rows[0] ? balOf(it, rows[0]) : 0); return `<div class="cmp-r ${(u.tier === k || (u.tier === "none" && k === "none")) ? "me" : ""}"><span>${l}${u.tier === k ? " · tu" : ""}</span><span><b>${p > 0 ? eur(p) : "Gratis"}</b></span><span>−${eur(Math.max(0, L0 - p))}</span></div>` }).join("")}</div></div>`;
 }
 
 /* ---------- collaborazioni esclusive: follower ed età ---------- */
 function reqCheck(it, u) {
-  if (!it || !it.exclusive) return null; const r = [], a = ageOf(u), f = +u.followers || 0;
+  if (!it || !(it.exclusive || it.reqIgOpen)) return null; const r = [], a = ageOf(u), f = +u.followers || 0;
+  if (it.reqIgOpen) r.push({ k: "ig", ok: !!u.igOpen, l: "Profilo Instagram aperto (pubblico)", me: u.igOpen ? `@${u.ig} · confermato` : "Da confermare" });
+  if (!it.exclusive) return { ok: r.every(x => x.ok), r };
   if (+it.reqFollowers > 0) r.push({ k: "f", ok: u.followers != null && f >= +it.reqFollowers, l: `${fmtK(it.reqFollowers)}+ follower su Instagram`, me: u.followers == null ? "Follower non ancora verificati" : `Tu: ${fmtK(f)} follower${u.followersAt ? " · verificati" : ""}` });
   if (+it.reqAgeMin || +it.reqAgeMax) r.push({ k: "a", ok: !!a && (!+it.reqAgeMin || a >= +it.reqAgeMin) && (!+it.reqAgeMax || a <= +it.reqAgeMax), l: +it.reqAgeMin && +it.reqAgeMax ? `Età ${it.reqAgeMin}–${it.reqAgeMax} anni` : +it.reqAgeMin ? `Almeno ${it.reqAgeMin} anni` : `Fino a ${it.reqAgeMax} anni`, me: a ? `Tu: ${a} anni` : "Data di nascita mancante" });
   return { ok: r.every(x => x.ok), r };
 }
-const reqLabel = it => [+it.reqFollowers ? fmtK(it.reqFollowers) + "+ follower" : "", +it.reqAgeMin || +it.reqAgeMax ? `${it.reqAgeMin || "?"}–${it.reqAgeMax || "+"} anni` : ""].filter(Boolean).join(" · ");
+const reqLabel = it => [it.reqIgOpen ? "profilo aperto" : "", !it.exclusive ? "" : +it.reqFollowers ? fmtK(it.reqFollowers) + "+ follower" : "", it.exclusive && (+it.reqAgeMin || +it.reqAgeMax) ? `${it.reqAgeMin || "?"}–${it.reqAgeMax || "+"} anni` : ""].filter(Boolean).join(" · ");
 function exclusiveHTML(it, u) {
   const c = reqCheck(it, u); if (!c) return "";
-  return `<div class="exbox box ${c.ok ? "ok" : ""}"><p class="boxh">${ic("star", 13)} COLLABORAZIONE ESCLUSIVA</p>${c.r.map(x => `<div class="ex-r ${x.ok ? "ok" : ""}"><span class="ex-i">${ic(x.ok ? "check" : "x", 14)}</span><span><b>${esc(x.l)}</b><small>${esc(x.me)}</small></span></div>`).join("")}
-   ${c.ok ? `<p class="ex-ok">Hai tutti i requisiti ♡ Puoi prenotare.</p>` : `<button class="btn ghost press" data-reqver="${it.id}">${ic("ig", 14)} CHIEDI LA VERIFICA DEI FOLLOWER</button>`}</div>`;
+  return `<div class="exbox box ${c.ok ? "ok" : ""}"><p class="boxh">${ic(it.exclusive ? "star" : "ig", 13)} ${it.exclusive ? "COLLABORAZIONE ESCLUSIVA" : "REQUISITI"}</p>${c.r.map(x => `<div class="ex-r ${x.ok ? "ok" : ""}"><span class="ex-i">${ic(x.ok ? "check" : "x", 14)}</span><span><b>${esc(x.l)}</b><small>${esc(x.me)}</small></span></div>`).join("")}
+   ${c.ok ? `<p class="ex-ok">Hai tutti i requisiti ♡ Puoi prenotare.</p>` : c.r.some(x => !x.ok && x.k === "ig") ? `<button class="btn ghost press" data-reqver="${it.id}">${ic("ig", 14)} IL MIO PROFILO È APERTO</button>` : c.r.some(x => !x.ok && x.k === "f") ? `<button class="btn ghost press" data-reqver="${it.id}">${ic("ig", 14)} CHIEDI LA VERIFICA DEI FOLLOWER</button>` : `<p class="ex-ok">Questa volta non hai i requisiti, ma puoi continuare a seguirla.</p>`}</div>`;
+}
+function openIgOpen(done) {
+  const u = me();
+  openBS("Profilo Instagram aperto", `<p class="prose">Per questa collaborazione il partner deve poter vedere le tue storie: il profilo <b>@${esc(u.ig)}</b> deve essere pubblico.</p><a class="btn ghost press" href="${IG_URL(u.ig)}" target="_blank" rel="noopener noreferrer" style="margin-top:12px">${ic("ig", 15)} APRI IL MIO PROFILO</a><p class="lede" style="margin-top:12px">Su Instagram: Impostazioni › Privacy dell'account › disattiva “Account privato”.</p><label class="chk" style="margin-top:14px"><input type="checkbox" id="igoC"> Confermo che il mio profilo è pubblico e lo resterà fino ai contenuti</label><button class="btn press" id="igoGo" style="margin-top:14px" disabled>CONFERMA</button><p class="mfoot">Il team Elle può controllare il profilo prima di confermare la prenotazione.</p>`, c => {
+    c.querySelector("#igoC").onchange = e => c.querySelector("#igoGo").disabled = !e.target.checked;
+    c.querySelector("#igoGo").onclick = async () => { u.igOpen = true; persist(); closeBS(); toast("Confermato ♡ ora puoi prenotare"); if (CLOUD.on) await cloudPushNow(); done && done() };
+  });
 }
 function askFollowerCheck(itId) {
   const u = me(), it = itemOf(itId); db.followerReqs = db.followerReqs || [];
+  const miss = ((reqCheck(it, u) || { r: [] }).r).filter(x => !x.ok).map(x => x.k);
+  if (miss.includes("ig")) return openIgOpen(() => rerender());
+  if (miss.length && !miss.includes("f")) return toast("Requisito di età non soddisfatto");
   if (db.followerReqs.some(r => r.userId === u.id && r.status === "open")) { toast("Richiesta già inviata: il team Elle controlla il tuo profilo"); return }
   openBS("Verifica follower", `<p class="prose">Il team Elle controlla il tuo profilo <b>@${esc(u.ig)}</b> e aggiorna i follower nel tuo account. Ti avvisiamo con una notifica.</p><label class="field"><span>QUANTI FOLLOWER HAI ORA?</span><input id="fvN" type="number" inputmode="numeric" placeholder="Es. 5200"></label><button class="btn press" id="fvGo" style="margin-top:14px">INVIA RICHIESTA</button>`, c => c.querySelector("#fvGo").onclick = () => { db.followerReqs.unshift({ id: uid("fv"), userId: u.id, itemId: itId, declared: +c.querySelector("#fvN").value || 0, at: Date.now(), status: "open" }); persist(); closeBS(); toast("Richiesta inviata ♡") });
 }
@@ -4603,7 +4706,7 @@ function openReceipt(pid, kind) {
 
 /* ---------- WALLET ---------- */
 function passData(b) {
-  const it = itemOf(b.itemId), u = userOf(b.userId), s = dtOf(b.date, b.time), tr = (it.treatments || []).find(t => t.id === b.treatmentId);
+  const it = atPlace(itemOf(b.itemId), b), u = userOf(b.userId), s = dtOf(b.date, b.time), tr = (it.treatments || []).find(t => t.id === b.treatmentId);
   return { it, u, s, tr, kind: isEvent(it) ? "EVENTO ELLE" : "COLLABORAZIONE", sub: tr && it.treatments.length > 1 ? tr.name : it.sub && it.sub !== it.title ? it.sub : it.venue };
 }
 function passHTML(b) {
@@ -5251,11 +5354,11 @@ function appClick(e) {
    PANNELLO ELLE (amministrazione)
    ===================================================================== */
 const A = { r: "dash", p: {}, stack: [] };
-const ANAV = [["dash", "grid", "Dashboard"], ["training", "play", "Formazione"], ["items", "spark", "Collaborazioni"], ["events", "cal", "Eventi"], ["bookings", "ticket", "Prenotazioni"], ["renewals", "refresh", "Rinnovi"], ["partners", "shield", "Partner"], ["instagram", "ig", "Instagram"], ["work", "briefcase", "Elle x Work"], ["users", "users", "Ragazze e membership"], ["interests", "heart", "Interessi"], ["friends", "chat", "Elle Friends"], ["wells", "gift", "Wells e premi"], ["push", "bell", "Notifiche"], ["ads", "megaphone", "ADS Manager"], ["coupons", "coupon", "Coupon"], ["shop", "bag", "Shop"], ["bot", "chat", "Assistente"], ["team", "chart", "Team e attività"], ["legal", "doc", "Legale e privacy"], ["content", "edit", "Testi e contenuti"], ["settings", "settings", "Impostazioni"]];
+const ANAV = [["dash", "grid", "Dashboard"], ["training", "play", "Formazione"], ["items", "spark", "Collaborazioni"], ["events", "cal", "Eventi"], ["bookings", "ticket", "Prenotazioni"], ["renewals", "refresh", "Rinnovi"], ["partners", "shield", "Partner"], ["instagram", "ig", "Instagram"], ["work", "briefcase", "Elle x Work"], ["board", "note", "Bacheca"], ["users", "users", "Ragazze e membership"], ["interests", "heart", "Interessi"], ["friends", "chat", "Elle Friends"], ["wells", "gift", "Wells e premi"], ["push", "bell", "Notifiche"], ["ads", "megaphone", "ADS Manager"], ["coupons", "coupon", "Coupon"], ["shop", "bag", "Shop"], ["bot", "chat", "Assistente"], ["team", "chart", "Team e attività"], ["legal", "doc", "Legale e privacy"], ["content", "edit", "Testi e contenuti"], ["settings", "settings", "Impostazioni"]];
 const ARENDER = {};
 const staffMe = () => db.team.find(t => t.id === db.staff);
 const staffAv = (t, s) => { const [f, ...l] = t.name.split(" "); return avatar({ id: t.id, first: f, last: l.join(" ") }, s) };
-const aBadge = r => r === "shop" ? (db.orders || []).filter(o => ["pending", "paid"].includes(o.status)).length : r === "bookings" ? db.bookings.filter(b => b.status === "pending" && dtOf(b.date, b.time) > new Date()).length : r === "work" ? db.applications.filter(a => a.status === "pending").length : r === "wells" ? db.redemptions.filter(x => x.status === "requested").length : r === "instagram" ? igTodo().length : r === "interests" ? (db.interests || []).filter(i => i.status === "pending").length : r === "friends" ? (db.reports || []).filter(x => x.status === "open").length : r === "renewals" ? (db.renewals || []).filter(x => x.status === "pending").length : r === "partners" ? (db.ads || []).filter(a => a.status === "request").length : r === "legal" ? (isLegal() ? db.legal.docs.filter(x => x.status === "review").length : db.legal.docs.filter(x => ["approved", "changes"].includes(x.status)).length + db.legal.requests.filter(x => x.status === "open").length) : r === "users" ? (db.followerReqs || []).filter(x => x.status === "open").length : 0;
+const aBadge = r => r === "board" ? (db.board || []).filter(a => a.status === "pending").length : r === "shop" ? (db.orders || []).filter(o => ["pending", "paid"].includes(o.status)).length : r === "bookings" ? db.bookings.filter(b => b.status === "pending" && dtOf(b.date, b.time) > new Date()).length : r === "work" ? db.applications.filter(a => a.status === "pending").length : r === "wells" ? db.redemptions.filter(x => x.status === "requested").length : r === "instagram" ? igTodo().length : r === "interests" ? (db.interests || []).filter(i => i.status === "pending").length : r === "friends" ? (db.reports || []).filter(x => x.status === "open").length : r === "renewals" ? (db.renewals || []).filter(x => x.status === "pending").length : r === "partners" ? (db.ads || []).filter(a => a.status === "request").length : r === "legal" ? (isLegal() ? db.legal.docs.filter(x => x.status === "review").length : db.legal.docs.filter(x => ["approved", "changes"].includes(x.status)).length + db.legal.requests.filter(x => x.status === "open").length) : r === "users" ? (db.followerReqs || []).filter(x => x.status === "open").length : 0;
 
 function aGo(r, p, o) { o = o || {}; if (!o.root) A.stack.push({ r: A.r, p: A.p }); else A.stack = []; A.r = r; A.p = p || {}; aRender(true) }
 function adminBack() { const t = A.stack.pop(); if (t) { A.r = t.r; A.p = t.p; aRender(true) } else if (A.r !== "dash") { A.r = "dash"; A.p = {}; aRender(true) } }
@@ -5339,23 +5442,23 @@ ARENDER.dash = el => {
 
 /* ---------- riga prenotazione ---------- */
 function aBookRow(b, opt) {
-  const u = userOf(b.userId), it = itemOf(b.itemId); if (!u || !it) return "";
+  const u = userOf(b.userId), it = atPlace(itemOf(b.itemId), b); if (!u || !it) return "";
   const tr = (it.treatments || []).find(x => x.id === b.treatmentId), s = dtOf(b.date, b.time), now = new Date(), past = s < now, todayish = b.date <= dkey(now);
-  let act = "";
+  let act = b.due && ["confirmed", "attended"].includes(b.status) ? `<button class="abtn" data-bpaid="${b.id}">${ic("card", 15)}Acconto ricevuto</button>` : "";
   if (b.status === "pending") act = `<button class="abtn ok" data-bapprove="${b.id}">${ic("check", 15)}Approva</button><button class="abtn" data-breject="${b.id}">Rifiuta</button>`;
-  else if (b.status === "confirmed") act = `${todayish ? `<button class="abtn ok" data-bcheck="${b.id}">${ic("check", 15)}Presente · +${it.wells} W</button>` : `<button class="abtn" data-bremind="${b.id}">${ic("bell", 15)}Promemoria</button>`}<button class="abtn danger" data-bcancel="${b.id}">Cancella</button>`;
-  else if (b.status === "attended") act = `<span class="a-mini">${b.wells ? `+${b.wells} W accreditati` : ""}</span>`;
-  return `<div class="abr ${opt && opt.flash ? "flash" : ""}">${avatar(u, 42)}<div class="abr-t"><b>${esc(u.first)} ${esc(u.last)}</b>${igLink(u)}<small><span class="abr-it" data-aedit="${it.id}">${esc(it.title)}</span>${tr && it.treatments.length > 1 ? " · " + esc(tr.name) : ""}</small><small>${cap1(fmtShort(s))} · ${b.time}${b.qty > 1 ? ` · ${b.qty} ingressi` : ""} · ${b.amount ? eur(b.amount) : "gratis"}${b.status === "cancelled" && b.refunded ? " · rimborsato" : ""}</small></div><div class="abr-s">${statusChip(b)}${b.presence && b.status === "confirmed" ? '<span class="chip st-ok">PRESENZA ✓</span>' : ""}</div><div class="abr-a">${act}</div></div>`;
+  else if (b.status === "confirmed") act += `${todayish ? `<button class="abtn ok" data-bcheck="${b.id}">${ic("check", 15)}Presente · +${it.wells} W</button>` : `<button class="abtn" data-bremind="${b.id}">${ic("bell", 15)}Promemoria</button>`}<button class="abtn danger" data-bcancel="${b.id}">Cancella</button>`;
+  else if (b.status === "attended") act += `<span class="a-mini">${b.wells ? `+${b.wells} W accreditati` : ""}</span>`;
+  return `<div class="abr ${opt && opt.flash ? "flash" : ""}">${avatar(u, 42)}<div class="abr-t"><b>${esc(u.first)} ${esc(u.last)}</b>${igLink(u)}<small><span class="abr-it" data-aedit="${it.id}">${esc(it.title)}</span>${tr && it.treatments.length > 1 ? " · " + esc(tr.name) : ""}</small><small>${cap1(fmtShort(s))} · ${b.time}${b.qty > 1 ? ` · ${b.qty} ingressi` : ""} · ${b.amount ? (+b.bal ? "acconto " : "") + eur(b.amount) + (b.due ? " da incassare" : "") : +b.bal ? "nessun acconto" : "gratis"}${+b.bal ? ` · saldo ${eur(b.bal)} in struttura` : ""}${twoPl(itemOf(b.itemId)) ? ` · sede: ${esc(plName(itemOf(b.itemId), +b.place || 1))}` : ""}${it.reqIgOpen ? ` · Instagram ${u.igOpen ? "dichiarato aperto" : "da controllare"}` : ""}${b.status === "cancelled" && b.refunded ? " · rimborsato" : ""}</small></div><div class="abr-s">${statusChip(b)}${b.presence && b.status === "confirmed" ? '<span class="chip st-ok">PRESENZA ✓</span>' : ""}</div><div class="abr-a">${act}</div></div>`;
 }
 function bookingAction(kind, id) {
   const b = db.bookings.find(x => x.id === id); if (!b) return; const it = itemOf(b.itemId), u = userOf(b.userId), when = `${cap1(fmtShort(dtOf(b.date, b.time)))} alle ${b.time}`;
   logAct({ approve: "booking_approve", reject: "booking_reject", check: "checkin", remind: "remind" }[kind] || "booking_cancel", u.first + " · " + it.title);
-  if (kind === "approve") { b.status = "confirmed"; if (b.amount > 0) addPayment(u.id, b.amount, it.title, b.id); notify(u.id, "Richiesta approvata ✓", `${it.title} · ${when}`, { type: "booking" }); toast(`Approvata · ${u.first} riceve la notifica`) }
+  if (kind === "approve") { b.status = "confirmed"; if (b.amount > 0) { if (CLOUD.on && !b.paid) b.due = true; else addPayment(u.id, b.amount, it.title, b.id) } notify(u.id, "Richiesta approvata ✓", `${it.title} · ${when}${b.due ? ` · il team Elle ti scrive per l'acconto di ${eur(b.amount)}` : ""}`, { type: "booking" }); toast(`Approvata · ${u.first} riceve la notifica`) }
   if (kind === "reject") { b.status = "rejected"; notify(u.id, "Richiesta non selezionata", `${it.title}: questa volta non è andata, nessun addebito`, { type: "booking" }); toast("Richiesta rifiutata · nessun addebito") }
   if (kind === "check") { b.status = "attended"; b.presence = true; if (db.settings.autoWells && it.wells) { b.wells = it.wells; creditWells(u.id, it.wells, "Partecipazione: " + it.title) } toast(`Presenza registrata${b.wells ? ` · +${b.wells} W a ${u.first}` : ""}`) }
-  if (kind === "remind") { notify(u.id, `Promemoria · ${it.title}`, `${cap1(countdown(dtOf(b.date, b.time)))} alle ${b.time} · ${it.venue}`, db.settings.askPresence ? { type: "presence", bookingId: b.id } : { type: "booking" }); b.reminded = Date.now(); toast(`Promemoria inviato a ${u.first}`) }
+  if (kind === "remind") { notify(u.id, `Promemoria · ${it.title}`, `${cap1(countdown(dtOf(b.date, b.time)))} alle ${b.time} · ${atPlace(it, b).venue}`, db.settings.askPresence ? { type: "presence", bookingId: b.id } : { type: "booking" }); b.reminded = Date.now(); toast(`Promemoria inviato a ${u.first}`) }
   if (kind === "cancel") {
-    openBS("Cancella prenotazione", `<p class="prose">Cancelli la prenotazione di <b>${esc(u.first)} ${esc(u.last)}</b> per <b>${esc(it.title)}</b> (${when}).</p>${b.amount > 0 ? `<label class="chk" style="margin-top:14px"><input type="checkbox" id="cxRef" checked> Rimborsa ${eur(b.amount)} tramite Stripe</label>` : ""}<label class="chk"><input type="checkbox" id="cxNot" checked> Avvisa ${esc(u.first)} con una notifica</label><button class="abtn primary wide danger" id="cxGo" style="margin-top:16px">Cancella prenotazione</button>`, c => {
+    openBS("Cancella prenotazione", `<p class="prose">Cancelli la prenotazione di <b>${esc(u.first)} ${esc(u.last)}</b> per <b>${esc(it.title)}</b> (${when}).</p>${b.amount > 0 && !b.due ? `<label class="chk" style="margin-top:14px"><input type="checkbox" id="cxRef" checked> Rimborsa ${eur(b.amount)} tramite Stripe</label>` : ""}<label class="chk"><input type="checkbox" id="cxNot" checked> Avvisa ${esc(u.first)} con una notifica</label><button class="abtn primary wide danger" id="cxGo" style="margin-top:16px">Cancella prenotazione</button>`, c => {
       c.querySelector("#cxGo").onclick = () => { b.status = "cancelled"; b.cancelledBy = "elle"; const r = c.querySelector("#cxRef"); if (r && r.checked) { refundPayment(b.id); b.refunded = true; cloudRefund(b.id) } if (c.querySelector("#cxNot").checked) notify(u.id, "Prenotazione cancellata", `${it.title} · ${when}${b.refunded ? " · rimborso avviato" : ""}`, { type: "booking" }); persist(); closeBS(); toast(b.refunded ? "Cancellata e rimborsata" : "Prenotazione cancellata"); aRefresh() };
     }); return;
   }
@@ -5389,6 +5492,7 @@ function aItemRow(it) {
 }
 
 /* ---------- EDITOR RAPIDO ---------- */
+const ptOpts = sel => `<option value="">Nessun partner</option>${[...db.partners].sort((a, b) => a.name.localeCompare(b.name)).map(pt => `<option value="${pt.id}" ${sel === pt.id ? "selected" : ""}>${esc(pt.name)} · ${esc(tc(pt.city))}</option>`).join("")}<option value="__new">+ Nuovo partner…</option>`;
 function newDraft(kind) {
   const ev = kind === "event";
   return { id: "", kind, status: "published", title: "", sub: "", city: db.settings.cities[0], cat: ev ? "Aperitivo" : "BEAUTY", cover: "", venue: "", address: "", desc: "", reqs: ev ? "" : "Almeno 2 Instagram Stories con tag visibile del partner e di @elleforwomen", access: "all", freeFor: ev ? "" : "gold", wells: ev ? 25 : 30, partnerId: "", mode: ev ? "oneshot" : "slots", booking: "instant", date: "", time: "", dur: ev ? 180 : 90, price: ev ? 0 : 5, seats: ev ? 40 : 10, maxQty: ev ? 4 : 1, treatments: [{ id: "tr0", name: "", dur: 60, price: 5 }], slotCap: 1, slots: {}, program: [], incl: [], presale: "" };
@@ -5409,11 +5513,14 @@ ARENDER.edit = (el, p) => {
    <section class="fs" id="fs-cover"><h3><i>1</i>Immagine di copertina</h3>
     <label class="drop ${ED.cover ? "has" : ""}" id="drop"><input type="file" accept="image/*" id="edCover" hidden><span class="dr-in">${ic("image", 30)}<b>Trascina qui l'immagine o tocca per sceglierla</b><small>JPG o PNG · viene ottimizzata in automatico</small></span><img id="drImg" alt="" ${ED.cover ? `src="${esc(ED.cover)}"` : ""}><span class="dr-act"><span class="abtn sm">${ic("image", 14)}Cambia</span><button type="button" class="abtn sm danger" id="drRm">${ic("trash", 14)}</button></span></label></section>
    <section class="fs" id="fs-title"><h3><i>2</i>Titolo</h3>
+    ${`<label class="af-l ptpick">Partner <small>scegli la scheda: nome, indirizzo, città e Instagram si compilano da soli</small><div class="selw"><select id="edPt" data-f="partnerId">${ptOpts(ED.partnerId)}</select>${ic("down", 14)}</div></label>`}
     <input class="big" data-f="title" placeholder="${ev ? "Es. Aperitivo New Faces" : "Es. Laminazione ciglia da Lash Studio"}" value="${esc(ED.title)}" maxlength="70">
     <input data-f="sub" placeholder="Sottotitolo breve (facoltativo) · es. Lash lifting experience" value="${esc(ED.sub && ED.sub !== ED.title ? ED.sub : "")}" maxlength="80">
     <div class="g2"><label class="af-l">Città<div class="selw"><select data-f="city">${db.settings.cities.map(c => `<option value="${c}" ${ED.city === c ? "selected" : ""}>${tc(c)}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Categoria<div class="selw"><select data-f="cat">${catOpts.map(([v, l]) => `<option value="${esc(v)}" ${ED.cat === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>${ic("down", 14)}</div></label></div></section>
    <section class="fs" id="fs-place"><h3><i>3</i>Luogo</h3>
     <div class="g2"><label class="af-l">Nome del locale / centro<input data-f="venue" placeholder="Es. Lash Studio" value="${esc(ED.venue)}"></label><label class="af-l">Indirizzo<input data-f="address" placeholder="Es. Via Umberto Giordano 96, Roma" value="${esc(ED.address)}"></label></div>
+    <label class="chk slot-only" ${ED.mode === "slots" ? "" : "hidden"}><input type="checkbox" id="edTwo" ${ED.two ? "checked" : ""}> <span><b>Ha una seconda sede</b> · la ragazza sceglie dove andare, i posti si contano per ogni sede</span></label>
+    <div class="g2 slot-only" id="edTwoBox" ${ED.two && ED.mode === "slots" ? "" : "hidden"}><label class="af-l">Nome della seconda sede<input data-f="venue2" placeholder="Es. Lash Studio Prati" value="${esc(ED.venue2 || "")}"></label><label class="af-l">Indirizzo della seconda sede<input data-f="address2" placeholder="Es. Via Cola di Rienzo 10, Roma" value="${esc(ED.address2 || "")}"></label></div>
     <div class="mapprev" id="mapPrev"><span class="map-fb">${ic("pin", 22)}<b>Anteprima mappa</b><small>Compare quando inserisci l'indirizzo</small></span></div>
     <div class="geo-row"><div class="geo-st" id="geoSt">${geoStatusHTML(ED)}</div><button type="button" class="abtn" id="geoFix">${ic("pin", 14)}Sistema il pin</button></div></section>
    <section class="fs" id="fs-desc"><h3><i>4</i>Descrizione</h3><textarea data-f="desc" rows="4" placeholder="Cosa include, come funziona, a chi è dedicata…">${esc(ED.desc)}</textarea></section>
@@ -5421,7 +5528,7 @@ ARENDER.edit = (el, p) => {
     ${ev ? "" : `<div class="modes"><button type="button" class="modec ${ED.mode === "slots" ? "on" : ""}" data-mode="slots"><span class="mc-ic">${ic("cal", 22)}</span><b>Con calendario</b><small>Stile Treatwell · centri estetici, medici, trattamenti. Giorni, orari, slot e trattamenti.</small></button><button type="button" class="modec ${ED.mode === "oneshot" ? "on" : ""}" data-mode="oneshot"><span class="mc-ic">${ic("zap", 22)}</span><b>Data singola</b><small>Stile Luma · cene, aperitivi, serate. Una data, un orario, i posti.</small></button></div>`}
     <div class="mp mp-slots" ${ED.mode === "slots" ? "" : "hidden"}>
      <p class="flabel">Trattamenti <small>la ragazza li sceglie da un menu a tendina</small></p>
-     <div id="trs"></div><button type="button" class="abtn sm" data-tradd>${ic("add", 14)}Aggiungi trattamento</button>
+     <p class="trnote"><b>Acconto</b>: lo paga la ragazza a Elle dall'app. <b>Saldo</b>: se previsto, lo paga in struttura. <b>Prezzo pieno</b>: quello che pagherebbe senza Elle.</p><div id="trs"></div><button type="button" class="abtn sm" data-tradd>${ic("add", 14)}Aggiungi trattamento</button>
      <p class="flabel" style="margin-top:20px">Crea gli slot</p>${genHTML()}
      <div id="slotSum"></div>
     </div>
@@ -5437,16 +5544,16 @@ ARENDER.edit = (el, p) => {
     <p class="flabel">Modalità di prenotazione</p>
     <div class="bmodes"><button type="button" class="${ED.booking === "instant" ? "on" : ""}" data-bmode="instant">${ic("zap", 16)}<span><b>Prenota subito</b><small>La ragazza prenota e paga direttamente</small></span></button><button type="button" class="${ED.booking === "request" ? "on" : ""}" data-bmode="request">${ic("shield", 16)}<span><b>Richiedi prenotazione</b><small>Il team Elle approva · addebito solo se confermata</small></span></button></div>
    </section>
-   <details class="fs more" ${ev ? "open" : ""}><summary><h3><i>7</i>Altre impostazioni <small>accesso, Wells, contenuti, partner</small></h3>${ic("down", 16)}</summary>
+   <details class="fs more" ${ev ? "open" : ""}><summary><h3><i>7</i>Altre impostazioni <small>accesso, Wells, contenuti, requisiti</small></h3>${ic("down", 16)}</summary>
     <p class="flabel">Chi può prenotare</p><div class="seg3">${[["all", "Tutte"], ["ellina", "Ellina+"], ["silver", "Silver+"], ["gold", "Gold"]].map(([k, l]) => `<button type="button" class="${ED.access === k ? "on" : ""}" data-access="${k}">${l}</button>`).join("")}</div>
     <div class="g2"><label class="af-l">Gratis per le abbonate<div class="selw"><select data-f="freeFor"><option value="" ${!ED.freeFor ? "selected" : ""}>Nessuna</option><option value="gold" ${ED.freeFor === "gold" ? "selected" : ""}>Ellina Gold</option><option value="silver" ${ED.freeFor === "silver" ? "selected" : ""}>Silver e Gold</option></select>${ic("down", 14)}</div></label><label class="af-l">Wells assegnati<input type="number" data-f="wells" min="0" step="5" value="${+ED.wells || 0}"></label></div>
     <label class="af-l">Contenuti richiesti<textarea data-f="reqs" rows="2">${esc(ED.reqs)}</textarea></label>
+    <label class="chk"><input type="checkbox" id="edIgO" ${ED.reqIgOpen ? "checked" : ""}> <span><b>Profilo Instagram aperto</b> · la ragazza deve confermare che il suo profilo è pubblico</span></label>
     <label class="chk"><input type="checkbox" data-f="exclusiveTg" ${ED.exclusive ? "checked" : ""}> <span><b>Collaborazione esclusiva</b> · solo per le ragazze con i requisiti qui sotto</span></label>
     <div class="g3 exreq" ${ED.exclusive ? "" : "hidden"}><label class="af-l">Follower minimi<input type="number" data-f="reqFollowers" min="0" step="500" value="${+ED.reqFollowers || ""}" placeholder="Es. 5000"></label><label class="af-l">Età minima<input type="number" data-f="reqAgeMin" min="16" max="99" value="${+ED.reqAgeMin || ""}" placeholder="Es. 21"></label><label class="af-l">Età massima<input type="number" data-f="reqAgeMax" min="16" max="99" value="${+ED.reqAgeMax || ""}" placeholder="Es. 35"></label></div>
     <p class="flabel">Rinnovo automatico</p><div class="g3"><label class="af-l">Si rinnova<div class="selw"><select data-f="renewEvery">${Object.entries(RENEW_L).map(([k, l]) => `<option value="${k}" ${(ED.renew || {}).every === k ? "selected" : ""}>${l}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Chi approva<div class="selw"><select data-f="renewApproval">${[["partner", "Il partner"], ["elle", "Elle"], ["auto", "Automatico"]].map(([k, l]) => `<option value="${k}" ${((ED.renew || {}).approval || "elle") === k ? "selected" : ""}>${l}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Canone partner (€) <small>per periodo</small><input type="number" data-f="renewFee" min="0" value="${+(ED.renew || {}).fee || 0}"></label></div>
     <label class="af-l">Instagram del partner <small>per il tag nelle storie Instagram di Elle</small><div class="lf-at af-at"><b>@</b><input data-f="ig" placeholder="nomepartner" value="${esc(ED.ig || "")}" autocapitalize="off"></div></label>
     <label class="af-l">Parole chiave per l'assistente <small>facoltative · altri modi in cui le ragazze potrebbero cercarla</small><input data-f="botKeys" placeholder="Es. ciglia, lash, sguardo, occhi" value="${esc(ED.botKeys || "")}"></label>
-    <label class="af-l">Partner collegato <small>vede le prenotazioni confermate nella sua area</small><div class="selw"><select data-f="partnerId"><option value="">Nessuno</option>${db.partners.map(pt => `<option value="${pt.id}" ${ED.partnerId === pt.id ? "selected" : ""}>${esc(pt.name)}</option>`).join("")}</select>${ic("down", 14)}</div></label>
     ${ev ? `<label class="af-l">Programma <small>una riga per momento · es. 19:30 Welcome drink</small><textarea data-f="programTxt" rows="3">${esc((ED.program || []).map(x => x.join(" ")).join("\n"))}</textarea></label><label class="af-l">Cosa è incluso <small>una voce per riga</small><textarea data-f="inclTxt" rows="2">${esc((ED.incl || []).join("\n"))}</textarea></label><label class="af-l">Prevendita Gold fino al <small>facoltativo</small><input type="datetime-local" data-f="presale" value="${esc(ED.presale || "")}"></label>` : ""}
    </details>
    <div class="ed-bar"><div class="ed-prog"><span class="pbar"><i id="edPb"></i></span><small id="edPl"></small></div><label class="chk"><input type="checkbox" id="edNotify" ${isNew ? "checked" : ""}> <span>Notifica le ragazze di <b id="edCityL">${esc(tc(ED.city))}</b></span></label><div class="ed-btns"><button type="button" class="abtn" data-edsave="draft">Salva bozza</button><button type="button" class="abtn primary" data-edsave="pub">${ic("check", 16)}${isNew ? "Pubblica" : "Salva"}</button></div></div>
@@ -5476,7 +5583,7 @@ ARENDER.edit = (el, p) => {
   S("geoFix").onclick = () => openPinEditor(ED, () => { const st = S("geoSt"); if (st) st.innerHTML = geoStatusHTML(ED) });
   /* campi */
   F.addEventListener("input", e => {
-    const f = e.target.dataset.f; if (!f) return; let v = e.target.value;
+    const f = e.target.dataset.f; if (!f || f === "partnerId") return; let v = e.target.value;
     if (["price", "seats", "wells", "dur", "maxQty", "listPrice", "reqFollowers", "reqAgeMin", "reqAgeMax"].includes(f)) v = v === "" ? "" : +v;
     if (f === "renewEvery" || f === "renewApproval" || f === "renewFee") { ED.renew = ED.renew || { every: "none", approval: "elle", fee: 0 }; ED.renew[f === "renewEvery" ? "every" : f === "renewApproval" ? "approval" : "fee"] = f === "renewFee" ? +v || 0 : v; return sync() }
     if (f === "programTxt") { ED.program = v.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s+(.*)$/); return m ? [m[1].replace(".", ":"), m[2]] : ["", l] }); return sync() }
@@ -5485,6 +5592,15 @@ ARENDER.edit = (el, p) => {
     ED[f] = v; if (f === "title" && !ED.venue && !ev) { /* nessun riempimento automatico */ }
     sync();
   });
+  S("edIgO").onchange = e => { ED.reqIgOpen = e.target.checked; sync() };
+  let ptLast = db.partners.find(x => x.id === ED.partnerId) || null;
+  const setPt = pt => { // compila i campi vuoti o quelli presi dal partner scelto prima
+    const fill = (f, v, old) => { if (v && (!ED[f] || (old && ED[f] === old))) { ED[f] = v; const el_ = F.querySelector(`[data-f="${f}"]`); if (el_) el_.value = v } }, o = ptLast || {};
+    ED.partnerId = pt ? pt.id : ""; if (pt) { fill("venue", pt.name, o.name); fill("address", pt.addr, o.addr); fill("ig", pt.ig, o.ig); if ((isNew || !ED.city) && pt.city) { ED.city = pt.city; F.querySelector('[data-f="city"]').value = pt.city }
+      if (pt.addr2 && !ED.address2) { ED.two = true; S("edTwo").checked = true; fill("venue2", pt.name2 || pt.name); fill("address2", pt.addr2); S("edTwoBox").hidden = ED.mode !== "slots" } }
+    ptLast = pt; sync();
+  };
+  S("edPt").addEventListener("change", e => { e.stopPropagation(); const v = e.target.value; if (v === "__new") { e.target.value = ED.partnerId || ""; return openPartnerForm("", p_ => { S("edPt").innerHTML = ptOpts(p_.id); setPt(p_) }) } setPt(db.partners.find(x => x.id === v) || null) });
   F.addEventListener("change", e => { if (e.target.dataset.f === "exclusiveTg") { ED.exclusive = e.target.checked; F.querySelector(".exreq").hidden = !ED.exclusive; return sync() } if (["renewEvery", "renewApproval"].includes(e.target.dataset.f)) { ED.renew = ED.renew || { every: "none", approval: "elle", fee: 0 }; ED.renew[e.target.dataset.f === "renewEvery" ? "every" : "approval"] = e.target.value; return sync() } if (e.target.dataset.f === "city" || e.target.dataset.f === "cat" || e.target.dataset.f === "freeFor" || e.target.dataset.f === "partnerId") { ED[e.target.dataset.f] = e.target.value; if (e.target.dataset.f === "cat" && !ev) ED.wells = catOf(ED.cat).w; const w = F.querySelector('[data-f="wells"]'); if (w) w.value = ED.wells; sync() } });
   /* copertina */
   const drop = S("drop"), cov = S("edCover");
@@ -5496,11 +5612,12 @@ ARENDER.edit = (el, p) => {
   S("drRm").onclick = e => { e.preventDefault(); e.stopPropagation(); ED.cover = ""; drop.classList.remove("has"); S("drImg").removeAttribute("src"); sync() };
   /* tipo, modalità, prenotazione, accesso */
   F.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { clearInterval(tm); A.p = { kind: b.dataset.kind }; aRender(false) });
-  F.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { ED.mode = b.dataset.mode; F.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b)); F.querySelector(".mp-slots").hidden = ED.mode !== "slots"; F.querySelector(".mp-oneshot").hidden = ED.mode !== "oneshot"; F.querySelectorAll(".one-only").forEach(x => x.hidden = ED.mode !== "oneshot"); F.querySelectorAll(".slot-only").forEach(x => x.hidden = ED.mode !== "slots"); sync() });
+  F.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { ED.mode = b.dataset.mode; F.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b)); F.querySelector(".mp-slots").hidden = ED.mode !== "slots"; F.querySelector(".mp-oneshot").hidden = ED.mode !== "oneshot"; F.querySelectorAll(".one-only").forEach(x => x.hidden = ED.mode !== "oneshot"); F.querySelectorAll(".slot-only").forEach(x => x.hidden = ED.mode !== "slots"); S("edTwoBox").hidden = !(ED.two && ED.mode === "slots"); sync() });
+  S("edTwo").onchange = e => { ED.two = e.target.checked; S("edTwoBox").hidden = !ED.two; sync() };
   F.querySelectorAll("[data-bmode]").forEach(b => b.onclick = () => { ED.booking = b.dataset.bmode; F.querySelectorAll("[data-bmode]").forEach(x => x.classList.toggle("on", x === b)); sync() });
   F.querySelectorAll("[data-access]").forEach(b => b.onclick = () => { ED.access = b.dataset.access; F.querySelectorAll("[data-access]").forEach(x => x.classList.toggle("on", x === b)); sync() });
   /* trattamenti */
-  const drawTr = () => { S("trs").innerHTML = ED.treatments.map((t, i) => `<div class="trrow"><input data-tri="${i}" data-trf="name" placeholder="${i ? "Altro trattamento" : "Nome del trattamento · es. Laminazione ciglia"}" value="${esc(t.name)}"><label class="mini-l"><input type="number" data-tri="${i}" data-trf="dur" min="5" step="5" value="${+t.dur || 60}"><span>min</span></label><label class="mini-l"><input type="number" data-tri="${i}" data-trf="price" min="0" step="0.5" value="${+t.price || 0}"><span>€ Elle</span></label><label class="mini-l lp"><input type="number" data-tri="${i}" data-trf="listPrice" min="0" step="1" value="${+t.listPrice || ""}" placeholder="—"><span>€ listino</span></label>${ED.treatments.length > 1 ? `<button type="button" class="abtn icon" data-trdel="${i}" aria-label="Rimuovi">${ic("x", 14)}</button>` : ""}</div>`).join("") };
+  const drawTr = () => { S("trs").innerHTML = ED.treatments.map((t, i) => `<div class="trrow"><input data-tri="${i}" data-trf="name" placeholder="${i ? "Altro trattamento" : "Nome del trattamento · es. Laminazione ciglia"}" value="${esc(t.name)}"><label class="mini-l"><input type="number" data-tri="${i}" data-trf="dur" min="5" step="5" value="${+t.dur || 60}"><span>min</span></label><label class="mini-l"><input type="number" data-tri="${i}" data-trf="price" min="0" step="0.5" value="${+t.price || 0}"><span>€ acconto</span></label><label class="mini-l"><input type="number" data-tri="${i}" data-trf="bal" min="0" step="0.5" value="${+t.bal || ""}" placeholder="—"><span>€ saldo</span></label><label class="mini-l lp"><input type="number" data-tri="${i}" data-trf="listPrice" min="0" step="1" value="${+t.listPrice || ""}" placeholder="—"><span>€ pieno</span></label>${ED.treatments.length > 1 ? `<button type="button" class="abtn icon" data-trdel="${i}" aria-label="Rimuovi">${ic("x", 14)}</button>` : ""}</div>`).join("") };
   S("trs").addEventListener("input", e => { const i = e.target.dataset.tri; if (i === undefined) return; const f = e.target.dataset.trf; ED.treatments[i][f] = f === "name" ? e.target.value : +e.target.value; if (f === "dur" && +i === 0) { G.step = +e.target.value || 60; const s = S("gen").querySelector('[data-g="step"]'); if (s) { if (![...s.options].some(o => +o.value === G.step)) s.insertAdjacentHTML("beforeend", `<option value="${G.step}">${G.step} min</option>`); s.value = G.step } drawGenPrev() } sync() });
   S("trs").addEventListener("click", e => { const d = e.target.closest("[data-trdel]"); if (!d) return; ED.treatments.splice(+d.dataset.trdel, 1); drawTr(); sync() });
   F.querySelector("[data-tradd]").onclick = () => { ED.treatments.push({ id: "tr" + Date.now().toString(36), name: "", dur: ED.treatments[0].dur || 60, price: ED.treatments[0].price || 0 }); drawTr(); S("trs").querySelector(".trrow:last-child input").focus(); sync() };
@@ -5514,6 +5631,8 @@ ARENDER.edit = (el, p) => {
     const errs = [];
     if (!ED.title.trim()) errs.push(["fs-title", "Inserisci il titolo"]);
     if (pub && !(ED.venue.trim() || ED.address.trim())) errs.push(["fs-place", "Inserisci luogo o indirizzo"]);
+    if (pub && ED.two && ED.mode === "slots" && !String(ED.address2 || "").trim()) errs.push(["fs-place", "Inserisci l'indirizzo della seconda sede"]);
+    ED.treatments.forEach(t => { if (pub && +t.listPrice > 0 && (+t.price || 0) + (+t.bal || 0) > +t.listPrice && !errs.some(x => x[0] === "fs-mode")) errs.push(["fs-mode", "Acconto e saldo insieme superano il prezzo pieno"]) });
     if (pub && ED.mode === "oneshot" && !(ED.date && ED.time)) errs.push(["fs-mode", "Imposta data e orario"]);
     if (pub && ED.mode === "slots" && !Object.keys(ED.slots).length) errs.push(["fs-mode", "Aggiungi almeno un giorno con slot"]);
     if (pub && ED.mode === "oneshot" && !(+ED.seats > 0)) errs.push(["fs-ticket", "Indica i posti disponibili"]);
@@ -5541,7 +5660,8 @@ ARENDER.edit = (el, p) => {
 function saveItem(ED, pub) {
   const it = JSON.parse(JSON.stringify(ED));
   it.status = pub ? "published" : "draft"; it.updated = Date.now();
-  it.treatments = (it.treatments || []).map((t, i) => ({ id: t.id || "tr" + i, name: (t.name || "").trim() || it.title, dur: +t.dur || 60, price: +t.price || 0, listPrice: +t.listPrice || 0 }));
+  it.treatments = (it.treatments || []).map((t, i) => ({ id: t.id || "tr" + i, name: (t.name || "").trim() || it.title, dur: +t.dur || 60, price: +t.price || 0, bal: +t.bal || 0, listPrice: +t.listPrice || 0 }));
+  it.venue2 = (it.venue2 || "").trim(); it.address2 = (it.address2 || "").trim(); it.two = !!(it.two && it.mode === "slots" && (it.venue2 || it.address2)); it.reqIgOpen = !!it.reqIgOpen;
   it.listPrice = +it.listPrice || 0; it.reqFollowers = +it.reqFollowers || 0; it.reqAgeMin = +it.reqAgeMin || 0; it.reqAgeMax = +it.reqAgeMax || 0; it.renew = it.renew || { every: "none", approval: "elle", fee: 0 };
   const isNewIt = !it.id; logAct(isNewIt ? "item_new" : "item_edit", it.title);
   it.price = +it.price || 0; it.seats = +it.seats || 0; it.wells = +it.wells || 0; it.slotCap = +it.slotCap || 1; it.maxQty = +it.maxQty || 1; it.dur = +it.dur || 90;
@@ -5555,10 +5675,17 @@ function saveItem(ED, pub) {
 function genHTML() {
   const steps = [15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240];
   return `<div class="gen" id="gen"><div class="gen-l"><div class="gcal" id="gcal"></div><div class="gquick"><button type="button" data-gq="week">Lun–ven prossimi</button><button type="button" data-gq="weekend">Weekend del mese</button><button type="button" data-gq="repeat">Ripeti ×4 settimane</button><button type="button" data-gq="clear">Svuota</button></div></div>
-  <div class="gen-r"><div class="g2"><label class="af-l">Dalle<input type="time" data-g="from"></label><label class="af-l">Alle<input type="time" data-g="to"></label></div><div class="g2"><label class="af-l">Durata slot<div class="selw"><select data-g="step">${steps.map(s => `<option value="${s}">${s} min</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Posti per slot<div class="step2 lg"><button type="button" data-gcap="-1">−</button><span id="gcap">1</span><button type="button" data-gcap="1">+</button></div></label></div><div class="gprev" id="gprev"></div><button type="button" class="abtn primary wide" data-gadd>${ic("add", 16)}<span id="gaddL">Aggiungi slot</span></button></div></div>`;
+  <div class="gen-r"><div class="gquick meal"><button type="button" data-gmeal="l">Pranzo</button><button type="button" data-gmeal="d">Cena</button><button type="button" data-gmeal="ld">Pranzo e cena</button></div><div class="g2"><label class="af-l">Dalle<input type="time" data-g="from"></label><label class="af-l">Alle<input type="time" data-g="to"></label></div><div class="g2" id="gb2" hidden><label class="af-l">Cena dalle<input type="time" data-g="from2"></label><label class="af-l">Cena alle<input type="time" data-g="to2"></label></div><div class="g2"><label class="af-l">Durata slot<div class="selw"><select data-g="step">${steps.map(s => `<option value="${s}">${s} min</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Posti per slot<div class="step2 lg"><button type="button" data-gcap="-1">−</button><span id="gcap">1</span><button type="button" data-gcap="1">+</button></div></label></div><div class="gprev" id="gprev"></div><button type="button" class="abtn primary wide" data-gadd>${ic("add", 16)}<span id="gaddL">Aggiungi slot</span></button></div></div>`;
 }
 function wireGen(root, G, IT, onAdd) {
-  const times = () => { const a = toMin(G.from || "10:00"), b = toMin(G.to || "18:00"), s = Math.max(5, +G.step || 60), out = []; for (let m = a; m + s <= b; m += s) out.push(fromMin(m)); return out };
+  const range = (f, t) => { const a = toMin(f), b0 = toMin(t), b = b0 <= a ? b0 + 1440 : b0, s = Math.max(5, +G.step || 60), out = []; for (let m = a; m + s <= b && m < 1440; m += s) out.push(fromMin(m)); return out };
+  const times = () => [...new Set([...range(G.from || "10:00", G.to || "18:00"), ...(G.two ? range(G.from2, G.to2) : [])])].sort();
+  const setMeal = k => {
+    G.two = k === "ld"; G.from2 = G.two ? "19:30" : ""; G.to2 = G.two ? "22:30" : ""; [G.from, G.to] = k === "d" ? ["19:30", "22:30"] : ["12:30", "15:00"];
+    if (![15, 20, 30, 45, 60].includes(+G.step)) { G.step = 30; root.querySelector('[data-g="step"]').value = "30" }
+    ["from", "to", "from2", "to2"].forEach(f => root.querySelector(`[data-g="${f}"]`).value = G[f] || ""); root.querySelector("#gb2").hidden = !G.two;
+    root.querySelectorAll("[data-gmeal]").forEach(x => x.classList.toggle("on", x.dataset.gmeal === k)); drawGenPrev();
+  };
   const drawCal = (anim) => {
     const m = G.month, off = (new Date(m.getFullYear(), m.getMonth(), 1).getDay() + 6) % 7, nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), t0 = today0();
     let c = ["L", "M", "M", "G", "V", "S", "D"].map(x => `<span>${x}</span>`).join("") + "<i></i>".repeat(off);
@@ -5579,6 +5706,7 @@ function wireGen(root, G, IT, onAdd) {
   root.addEventListener("change", e => { if (e.target.dataset.g) e.stopPropagation() });
   root.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.gmeal) return setMeal(b.dataset.gmeal);
     if (b.dataset.gd) { G.sel.has(b.dataset.gd) ? G.sel.delete(b.dataset.gd) : G.sel.add(b.dataset.gd); b.classList.toggle("on"); root.querySelector(".gsel").textContent = G.sel.size ? `${G.sel.size} ${G.sel.size === 1 ? "giorno selezionato" : "giorni selezionati"}` : "Tocca i giorni disponibili"; drawGenPrev(); return }
     if (b.dataset.gm) { G.month = new Date(G.month.getFullYear(), G.month.getMonth() + (+b.dataset.gm), 1); drawCal(true); return }
     if (b.dataset.gcap) { IT.slotCap = Math.max(1, Math.min(50, (+IT.slotCap || 1) + (+b.dataset.gcap))); drawGenPrev(); if (IT.id && itemOf(IT.id) === IT) persist(); onAdd && onAdd("cap"); return }
@@ -5602,7 +5730,7 @@ function wireGen(root, G, IT, onAdd) {
 function drawSlotSum(el, IT, onCh) {
   const days = Object.keys(IT.slots || {}).filter(d => (IT.slots[d] || []).length).sort(), now = new Date();
   const fut = days.filter(d => dtOf(d, "23:59") >= now), tot = fut.reduce((s, d) => s + IT.slots[d].length, 0);
-  el.innerHTML = fut.length ? `<div class="ss-h"><b>${fut.length} ${fut.length === 1 ? "giorno" : "giorni"} · ${tot} slot</b><small>tocca × per togliere un orario</small></div>${fut.map(d => `<div class="sday"><span class="sd-d"><b>${cap1(DOW[dtOf(d).getDay()])} ${dtOf(d).getDate()}</b><small>${MON[dtOf(d).getMonth()]}</small></span><div class="schips">${IT.slots[d].map(t => { const u = IT.id ? usedSlot(IT, d, t) : 0; return `<span class="schip ${u ? "bk" : ""}">${t}${u ? ` · ${u}/${IT.slotCap}` : ""}<button type="button" data-rmslot="${d}|${t}" aria-label="Rimuovi ${t}">×</button></span>` }).join("")}</div><button type="button" class="abtn icon" data-rmday="${d}" title="Chiudi la giornata">${ic("trash", 14)}</button></div>`).join("")}` : `<p class="ss-empty">${ic("cal", 18)} Nessuno slot ancora: seleziona i giorni nel calendario e premi “Aggiungi slot”.</p>`;
+  el.innerHTML = fut.length ? `<div class="ss-h"><b>${fut.length} ${fut.length === 1 ? "giorno" : "giorni"} · ${tot} slot</b><small>tocca × per togliere un orario</small></div>${fut.map(d => `<div class="sday"><span class="sd-d"><b>${cap1(DOW[dtOf(d).getDay()])} ${dtOf(d).getDate()}</b><small>${MON[dtOf(d).getMonth()]}</small></span><div class="schips">${IT.slots[d].map(t => { const u = IT.id ? usedSlot(IT, d, t) : 0; return `<span class="schip ${u ? "bk" : ""}">${t}${u ? ` · ${u}/${(+IT.slotCap || 1) * (twoPl(IT) ? 2 : 1)}` : ""}<button type="button" data-rmslot="${d}|${t}" aria-label="Rimuovi ${t}">×</button></span>` }).join("")}</div><button type="button" class="abtn icon" data-rmday="${d}" title="Chiudi la giornata">${ic("trash", 14)}</button></div>`).join("")}` : `<p class="ss-empty">${ic("cal", 18)} Nessuno slot ancora: seleziona i giorni nel calendario e premi “Aggiungi slot”.</p>`;
   el.onclick = e => {
     const r = e.target.closest("[data-rmslot]"), dd = e.target.closest("[data-rmday]"); if (!r && !dd) return;
     if (r) { const [d, t] = r.dataset.rmslot.split("|"); if (IT.id && usedSlot(IT, d, t)) { toast("Ci sono prenotazioni su questo orario: cancellale prima"); return } IT.slots[d] = IT.slots[d].filter(x => x !== t); if (!IT.slots[d].length) delete IT.slots[d] }
@@ -5670,6 +5798,22 @@ function openApps(jid) {
   }, { onClose: () => A.r === "work" && aRefresh() });
 }
 
+/* ---------- BACHECA (approvazione annunci) ---------- */
+const BDA = { st: "pending" };
+ARENDER.board = el => {
+  const all = db.board || [], n = s => all.filter(a => a.status === s).length, L = all.filter(a => a.status === BDA.st).sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0));
+  el.innerHTML = `${aHead("COMMUNITY", "Bacheca annunci")}<div class="a-chips">${[["pending", "Da approvare"], ["published", "Online"], ["rejected", "Non approvati"], ["closed", "Chiusi"]].map(([k, l]) => `<button class="${BDA.st === k ? "on" : ""}" data-bds="${k}">${l} <em>${n(k)}</em></button>`).join("")}</div>
+  <div class="ailist">${L.map(a => { const u = userOf(a.userId) || { first: "Utente", last: "eliminata" }, k = BD_K[a.kind] || BD_K.altro; return `<div class="air bda">${a.photo ? `<span class="air-cv"><a href="${esc(a.photo)}" target="_blank" rel="noopener noreferrer"><img src="${esc(a.photo)}" alt="Apri la foto"></a></span>` : `<span class="air-cv">${k[0]}</span>`}<div class="air-t"><b>${esc(a.title)}</b><small>${esc(k[1])} · ${esc(tc(a.city))}${a.price ? " · " + esc(a.price) : ""}</small><p class="prose pre" style="margin:6px 0">${esc(a.text)}</p><small>${esc(u.first)} ${esc(u.last || "")}${u.ig ? " · @" + esc(u.ig) : ""} · contatto ${a.contact === "wa" ? "WhatsApp " + esc(a.tel) : "Instagram"}${a.pubAt ? " · online dal " + new Date(a.pubAt).toLocaleDateString("it-IT") + (bdLive(a) || a.status !== "published" ? "" : " · scaduto") : ""}</small></div>
+   <div class="air-a">${a.status !== "published" && a.status !== "closed" ? `<button class="abtn ok" data-bdok="${a.id}">${ic("check", 15)}Pubblica</button>` : ""}${["pending", "published"].includes(a.status) ? `<button class="abtn" data-bdno="${a.id}">${a.status === "published" ? "Togli" : "Non approvare"}</button>` : ""}<button class="abtn icon danger" data-bddel="${a.id}" title="Elimina">${ic("trash", 15)}</button></div></div>` }).join("") || '<p class="a-empty">Nessun annuncio in questa vista.</p>'}</div>
+  <p class="a-note">Gli annunci restano online ${BD_DAYS} giorni. Prima di pubblicare controlla che non ci siano indirizzi di casa, documenti o richieste di denaro anticipato.</p>`;
+  const on = (q, f) => el.querySelectorAll(q).forEach(b => b.onclick = e => { e.stopPropagation(); f(b) }), of = i => db.board.find(a => a.id === i);
+  const save = async t => { persist(); if (CLOUD.on) { const er = await cloudPushNow(); if (er.length) return aRefresh() } toast(t); aRefresh() };
+  on("[data-bds]", b => { BDA.st = b.dataset.bds; aRefresh() });
+  on("[data-bdok]", b => { const a = of(b.dataset.bdok); a.status = "published"; a.pubAt = Date.now(); delete a.why; notify(a.userId, "Il tuo annuncio è online ♡", a.title, { type: "open", route: "explore", p: { seg: "board" } }); save("Pubblicato ✓") });
+  on("[data-bdno]", b => { const a = of(b.dataset.bdno); openBS("Non approvare", `<form class="af" id="bnF"><label class="af-l">Motivo <small>lo legge la ragazza</small><textarea name="w" rows="2" maxlength="200" placeholder="Es. togli l'indirizzo dal testo"></textarea></label><button class="abtn primary wide">Conferma</button></form>`, c => c.querySelector("#bnF").onsubmit = e => { e.preventDefault(); a.status = "rejected"; a.why = e.target.w.value.trim(); notify(a.userId, "Annuncio non pubblicato", a.why || a.title, { type: "open", route: "explore", p: { seg: "board" } }); closeBS(); save("Fatto ✓") }) });
+  on("[data-bddel]", b => { const a = of(b.dataset.bddel); openBS("Elimina annuncio", `<p class="prose">Eliminare <b>${esc(a.title)}</b>?</p><button class="abtn danger wide" id="bxG" style="margin-top:14px">Elimina</button>`, c => c.querySelector("#bxG").onclick = () => { db.board = db.board.filter(x => x.id !== a.id); closeBS(); save("Eliminato") }) });
+};
+
 /* ---------- RAGAZZE E MEMBERSHIP ---------- */
 const UF = { q: "", tier: "", tab: "users" };
 ARENDER.users = (el, p) => {
@@ -5691,8 +5835,10 @@ function openUser(id) {
   openBS(`${u.first} ${u.last}`, `<div class="uhead">${avatar(u, 64)}<span><b>${esc(u.first)} ${esc(u.last)} <em class="mno">N° ${memberNo(u)}</em></b>${igLink(u)}<small>${esc(u.email)} · ${esc(u.phone)}</small><small>${esc(tc(u.city))} · nata il ${u.birth ? new Date(u.birth).toLocaleDateString("it-IT") : "—"}</small>${u.bio && u.bio.on ? `<small class="bioc">${ic("faceid", 13)} Accesso con Face ID attivo</small>` : ""}</span></div>
    <div class="kp sm"><div class="kpc"><small>LIVELLO</small><b>${esc(TIER_S[u.tier] === "—" ? "Free" : TIER_S[u.tier])}</b><span>${u.tier !== "none" ? (u.renewOff ? "fino al " : "rinnovo ") + (u.renew ? fmtShort(dtOf(u.renew)) : "") : "nessun piano"}</span></div><div class="kpc"><small>WELLS</small><b>${u.wells} W</b></div><div class="kpc"><small>SPESO</small><b>${eur(pays.filter(p => p.status === "paid").reduce((s, p) => s + p.amount, 0))}</b></div></div>
    <button class="abtn wide" data-ufol="${u.id}" style="margin-bottom:12px">${ic("ig", 15)}Follower: ${u.followers != null ? fmtK(u.followers) + (u.followersAt ? " · verificati" : "") : "da verificare"} · modifica</button>
+   <label class="chk" style="margin-bottom:12px"><input type="checkbox" id="uIgO" ${u.igOpen ? "checked" : ""}> <span>Profilo Instagram aperto ${u.igOpen ? "· confermato" : "· da confermare"}</span></label>
    <p class="flabel">Accredita o scala Wells</p><div class="wadj"><input type="number" id="waN" value="20" step="5"><input id="waR" placeholder="Motivo · es. bonus contenuto"><button class="abtn ok" id="waGo">Accredita</button></div>
    <p class="flabel" style="margin-top:16px">Prenotazioni (${bk.length})</p>${bk.slice(0, 12).map(b => aBookRow(b)).join("") || '<p class="a-empty">Nessuna.</p>'}`, c => {
+    c.querySelector("#uIgO").onchange = e => { u.igOpen = e.target.checked; persist(); toast(u.igOpen ? "Segnato come aperto" : "Segnato come chiuso: dovrà riconfermarlo") };
     c.querySelector("#waGo").onclick = () => { const n = +c.querySelector("#waN").value; if (!n) return; if (n < 0 && u.wells + n < 0) { toast("Saldo insufficiente"); return } if (n > 0) creditWells(u.id, n, c.querySelector("#waR").value || "Accredito dal team Elle"); else { u.wells += n; db.wellsLog.unshift({ id: uid("w"), userId: u.id, n, reason: c.querySelector("#waR").value || "Rettifica", date: new Date().toISOString() }) } persist(); toast(`${n > 0 ? "+" : ""}${n} W a ${u.first}`); closeBS(); aRefresh() };
   });
 }
@@ -5767,7 +5913,7 @@ ARENDER.settings = el => {
 /* ---------- INTERAZIONI PANNELLO ---------- */
 S("admin").addEventListener("click", adminClick); S("bs").addEventListener("click", e => { if (SURF === "admin") adminClick(e) });
 function adminClick(e) {
-  const t = e.target.closest("[data-ar],[data-touradm],[data-cloudsync],[data-anew],[data-aback],[data-aedit],[data-adup],[data-aavail],[data-abook],[data-apause],[data-adel],[data-afs],[data-bapprove],[data-breject],[data-bcheck],[data-bremind],[data-bcancel],[data-bff],[data-bfclear],[data-bremindall],[data-bcsv],[data-jnew],[data-japps],[data-jedit],[data-jtoggle],[data-uopen],[data-utab],[data-rnew],[data-redit],[data-rdone],[data-rmcity],[data-reset],[data-openpartner],[data-alogout],[data-amenu],[data-okview],[data-okback],[data-adsnew],[data-apromo],[data-adsedit],[data-adscopy],[data-adsstats],[data-adsview],[data-adsback],[data-adsf],[data-adsrates],[data-adspause],[data-adsdel],[data-adscsv],[data-botonoff],[data-botreset],[data-bav],[data-bcol],[data-bq],[data-fqnew],[data-fqedit],[data-fqfrom],[data-fqdel],[data-stf],[data-stok],[data-stno],[data-stbonus],[data-inew],[data-iedit],[data-iok],[data-ino],[data-ihide],[data-rpok],[data-rpsus],[data-rnok],[data-rnno],[data-rnping],[data-ptnew],[data-ptedit],[data-ptcopy],[data-ptqr],[data-ptreset],[data-ptfmt],[data-ptview],[data-tmper],[data-tmwho],[data-tmpts],[data-cpnew],[data-cpedit],[data-cpsend],[data-cptog],[data-lgdoc],[data-lgact],[data-gdok],[data-lgcsv],[data-fvok],[data-ufol],[data-adreq],[data-adreqno],[data-wsset]");
+  const t = e.target.closest("[data-bpaid],[data-ar],[data-touradm],[data-cloudsync],[data-anew],[data-aback],[data-aedit],[data-adup],[data-aavail],[data-abook],[data-apause],[data-adel],[data-afs],[data-bapprove],[data-breject],[data-bcheck],[data-bremind],[data-bcancel],[data-bff],[data-bfclear],[data-bremindall],[data-bcsv],[data-jnew],[data-japps],[data-jedit],[data-jtoggle],[data-uopen],[data-utab],[data-rnew],[data-redit],[data-rdone],[data-rmcity],[data-reset],[data-openpartner],[data-alogout],[data-amenu],[data-okview],[data-okback],[data-adsnew],[data-apromo],[data-adsedit],[data-adscopy],[data-adsstats],[data-adsview],[data-adsback],[data-adsf],[data-adsrates],[data-adspause],[data-adsdel],[data-adscsv],[data-botonoff],[data-botreset],[data-bav],[data-bcol],[data-bq],[data-fqnew],[data-fqedit],[data-fqfrom],[data-fqdel],[data-stf],[data-stok],[data-stno],[data-stbonus],[data-inew],[data-iedit],[data-iok],[data-ino],[data-ihide],[data-rpok],[data-rpsus],[data-rnok],[data-rnno],[data-rnping],[data-ptnew],[data-ptpay],[data-ptedit],[data-ptcopy],[data-ptqr],[data-ptreset],[data-ptfmt],[data-ptview],[data-tmper],[data-tmwho],[data-tmpts],[data-cpnew],[data-cpedit],[data-cpsend],[data-cptog],[data-lgdoc],[data-lgact],[data-gdok],[data-lgcsv],[data-fvok],[data-ufol],[data-adreq],[data-adreqno],[data-wsset]");
   if (!t) return; const a = e.target.closest("a[href]"); if (a && t.contains(a)) return; const d = t.dataset, inBS = !!t.closest("#bs");
   const nav = fn => { if (inBS) { const f = bsOnClose; bsOnClose = null; closeBS() } fn() };
   if (adsAdminClick(d, nav)) return;
@@ -5788,6 +5934,7 @@ function adminClick(e) {
   if (d.adel !== undefined) { const it = itemOf(d.adel), n = bOf(it.id).filter(b => ["pending", "confirmed"].includes(b.status) && dtOf(b.date, b.time) > new Date()).length; openBS("Elimina", `<p class="prose">Eliminare <b>${esc(it.title)}</b>?${n ? ` Ci sono <b>${n}</b> prenotazioni future: conviene metterla in pausa.` : ""}</p><div class="row-btns" style="margin-top:16px"><button class="abtn" id="dPause">Metti in pausa</button><button class="abtn danger" id="dGo">Elimina</button></div>`, c => { c.querySelector("#dPause").onclick = () => { it.status = "paused"; persist(); closeBS(); aRefresh() }; c.querySelector("#dGo").onclick = () => { db.items = db.items.filter(x => x !== it); persist(); closeBS(); toast("Eliminata"); aRefresh() } }); return }
   if (d.afs !== undefined) { AF.st = d.afs; return aRefresh() }
   if (d.bapprove !== undefined) return bookingAction("approve", d.bapprove);
+  if (d.bpaid !== undefined) { const b = db.bookings.find(x => x.id === d.bpaid), it = itemOf(b.itemId); b.due = false; b.paid = true; addPayment(b.userId, b.amount, "Acconto · " + it.title, b.id); persist(); toast("Acconto registrato ✓"); return aRefresh() }
   if (d.breject !== undefined) return bookingAction("reject", d.breject);
   if (d.bcheck !== undefined) return bookingAction("check", d.bcheck);
   if (d.bremind !== undefined) return bookingAction("remind", d.bremind);
@@ -6920,6 +7067,7 @@ ARENDER.partners = el => {
   el.innerHTML = `${aHead("COLLABORATORI", "Partner", `<button class="abtn primary" data-ptnew>${ic("add", 16)}Nuovo partner</button>`)}
   <div class="ptgrid">${db.partners.map(p => { ensurePartner(p); const its = db.items.filter(i => i.partnerId === p.id), fees = (db.partnerFees || []).filter(f => f.partnerId === p.id), due = fees.filter(f => f.status === "da incassare").reduce((s, f) => s + f.amount, 0), pr = (db.renewals || []).filter(r => r.status === "pending" && its.some(i => i.id === r.itemId)).length, adr = (db.ads || []).filter(a => a.advId === p.id && a.status === "request").length;
     return `<div class="ptc acard"><div class="ptc-h"><span class="pp-av">${esc(p.name.charAt(0))}</span><span><b>${esc(p.name)}</b><small>${esc(tc(p.city))}${p.ig ? " · @" + esc(p.ig) : ""}</small></span><button class="abtn icon" data-ptedit="${p.id}" title="Modifica">${ic("edit", 14)}</button></div>
+    ${(() => { const k = p.pack || {}, late = k.next && k.next < dkey(new Date()); return `<div class="ptc-i">${p.addr ? `<span>${ic("pin", 14)}${esc(p.addr)}${p.addr2 ? " · 2ª sede: " + esc(p.addr2) : ""}</span>` : ""}${p.piva ? `<span>${ic("doc", 14)}P. IVA ${esc(p.piva)}</span>` : ""}${p.refName || p.refTel ? `<span>${ic("user", 14)}${esc([p.refName, p.refTel].filter(Boolean).join(" · "))}</span>` : ""}${packLine(k) ? `<span>${ic("card", 14)}${esc(packLine(k))} · ${esc(k.how || "")}</span>` : ""}${k.next ? `<span class="${late ? "hot" : ""}">${ic("cal", 14)}${late ? "Pagamento scaduto il" : "Prossimo pagamento"} ${dtOf(k.next).toLocaleDateString("it-IT")}</span>` : ""}${!p.addr && !p.piva && !p.refTel && !packLine(k) ? `<span class="a-mini">Completa la scheda con indirizzo, P. IVA, referente e pacchetto.</span>` : ""}<div class="row-btns">${p.refTel ? `<a class="abtn wa" href="${waTo(p.refTel, `Ciao${p.refName ? " " + p.refName.split(" ")[0] : ""}, sono del team Elle For Women.`)}" target="_blank" rel="noopener noreferrer">${ic("wa", 15)}WhatsApp</a>` : ""}<button class="abtn" data-ptpay="${p.id}">${ic("card", 14)}Pagamenti</button><button class="abtn" data-ptedit="${p.id}">${ic("edit", 14)}Modifica scheda</button></div></div>` })()}
     <div class="ptc-k"><span><b>${its.length}</b>schede</span><span><b>${db.bookings.filter(b => its.some(i => i.id === b.itemId) && b.status === "attended").length}</b>ragazze</span><span><b>${pr}</b>rinnovi</span><span><b>${eur(due)}</b>da incassare</span></div>
     <div class="ptc-l"><span>${ic("link", 14)}</span><span><small>LINK PUBBLICO · pagina per le ragazze</small><b>${esc(partnerPublic(p))}</b></span><button class="abtn icon" data-ptcopy="${esc(partnerPublic(p))}" title="Copia">${ic("copy", 14)}</button><button class="abtn icon" data-ptqr="${p.id}" title="QR">${ic("qr", 14)}</button></div>
     <div class="ptc-l priv"><span>${ic("lock", 14)}</span><span><small>LINK PRIVATO · accesso all'area partner senza password</small><b>${esc(partnerPrivate(p).replace(/^.*#/, APP_URL + "/"))}</b></span><button class="abtn icon" data-ptcopy="${esc(partnerPrivate(p))}" title="Copia">${ic("copy", 14)}</button><button class="abtn icon" data-ptreset="${p.id}" title="Rigenera">${ic("refresh", 14)}</button></div>
@@ -6927,10 +7075,46 @@ ARENDER.partners = el => {
     <div class="row-btns"><button class="abtn" data-openpartner="${p.id}">${ic("eye", 14)}Apri area partner</button><button class="abtn" data-ptview="${p.id}">${ic("user", 14)}Pagina pubblica</button></div></div>` }).join("")}</div>
   <p class="a-note">${ic("link", 14)} Ogni collaboratore ha due link: quello <b>pubblico</b> si condivide sui social e mostra tutte le sue proposte; quello <b>privato</b> apre l'area partner senza password (rigeneralo se viene condiviso per errore).</p>`;
 };
-function openPartnerForm(id) {
-  const p = id ? db.partners.find(x => x.id === id) : { id: "", name: "", city: db.settings.cities[0], ig: "", email: "", desc: "", adFormats: ["featured"] };
-  openBS(id ? "Modifica partner" : "Nuovo partner", `<form class="af" id="ptF"><label class="af-l">Nome attività<input name="name" value="${esc(p.name)}" placeholder="Es. Lash Studio"></label><div class="g2"><label class="af-l">Città<div class="selw"><select name="city">${db.settings.cities.map(c => `<option value="${c}" ${p.city === c ? "selected" : ""}>${tc(c)}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Instagram<div class="lf-at af-at"><b>@</b><input name="ig" value="${esc(p.ig || "")}"></div></label></div><label class="af-l">Email<input name="email" type="email" value="${esc(p.email || "")}"></label><label class="af-l">Descrizione per la pagina pubblica<textarea name="desc" rows="2" maxlength="160">${esc(p.desc || "")}</textarea></label><button class="abtn primary wide" type="submit" style="margin-top:8px">${ic("check", 16)}Salva partner</button></form>`, c => {
-    c.querySelector("#ptF").onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (!d.name.trim()) return; Object.assign(p, { name: d.name.trim(), city: d.city, ig: d.ig.replace(/^@/, "").trim(), email: d.email.trim(), desc: d.desc.trim() }); if (!id) { p.id = uid("p-"); db.partners.push(p) } ensurePartner(p); logAct("partner", p.name); persist(); closeBS(); toast("Partner salvato · link pronti"); aRefresh() };
+const waNum = t => { let n = String(t || "").replace(/[^\d+]/g, ""); if (n.startsWith("+")) return n.slice(1); if (n.startsWith("00")) return n.slice(2); return n ? "39" + n : "" };
+const waTo = (t, msg) => `https://wa.me/${waNum(t)}${msg ? "?text=" + encodeURIComponent(msg) : ""}`;
+const PK_EVERY = { once: "Una volta sola", month: "Ogni mese", quarter: "Ogni 3 mesi", half: "Ogni 6 mesi", year: "Ogni anno" }, PK_HOW = ["Bonifico", "Carta (Stripe)", "Contanti", "Addebito SEPA", "PayPal", "Altro"];
+const packLine = k => k && k.name ? `${k.name}${+k.amount ? " · " + eur(k.amount) + " " + (PK_EVERY[k.every] || "").toLowerCase() : ""}` : "";
+function openPartnerForm(id, done) {
+  const p = id ? db.partners.find(x => x.id === id) : { id: "", name: "", city: db.settings.cities[0], ig: "", email: "", desc: "", adFormats: ["featured"] }, k = p.pack || {}, V = (x, n) => esc(x[n] || "");
+  openBS(id ? "Scheda partner" : "Nuovo partner", `<form class="af" id="ptF" novalidate>
+   <p class="flabel">Attività</p><label class="af-l">Nome attività<input name="name" value="${esc(p.name)}" placeholder="Es. Lash Studio"></label>
+   <label class="af-l">Indirizzo<input name="addr" value="${V(p, "addr")}" placeholder="Es. Via Roma 10, 00100 Roma"></label>
+   <label class="af-l">Seconda sede <small>solo se ne ha due</small><input name="addr2" value="${V(p, "addr2")}" placeholder="Indirizzo della seconda sede"></label>
+   <div class="g2"><label class="af-l">Città<div class="selw"><select name="city">${db.settings.cities.map(c => `<option value="${c}" ${p.city === c ? "selected" : ""}>${tc(c)}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Partita IVA<input name="piva" inputmode="numeric" maxlength="16" value="${V(p, "piva")}" placeholder="11 cifre"></label></div>
+   <p class="flabel" style="margin-top:14px">Referente</p><div class="g2"><label class="af-l">Nome e cognome<input name="refName" value="${V(p, "refName")}" placeholder="Es. Laura Rossi"></label><label class="af-l">Telefono / WhatsApp<input name="refTel" type="tel" value="${V(p, "refTel")}" placeholder="Es. 333 1234567"></label></div>
+   <div class="g2"><label class="af-l">Email<input name="email" type="email" value="${esc(p.email || "")}"></label><label class="af-l">Instagram<div class="lf-at af-at"><b>@</b><input name="ig" value="${esc(p.ig || "")}" autocapitalize="off"></div></label></div>
+   <p class="flabel" style="margin-top:14px">Pacchetto e pagamento</p><div class="g2"><label class="af-l">Pacchetto scelto<input name="k_name" value="${V(k, "name")}" placeholder="Es. Visibilità 3 mesi"></label><label class="af-l">Quanto paga (€)<input name="k_amount" type="number" min="0" step="0.01" value="${+k.amount || ""}"></label></div>
+   <div class="g3"><label class="af-l">Ogni quanto<div class="selw"><select name="k_every">${Object.entries(PK_EVERY).map(([a, l]) => `<option value="${a}" ${(k.every || "month") === a ? "selected" : ""}>${l}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Come paga<div class="selw"><select name="k_how">${PK_HOW.map(h => `<option ${k.how === h ? "selected" : ""}>${h}</option>`).join("")}</select>${ic("down", 14)}</div></label><label class="af-l">Prossimo pagamento<input name="k_next" type="date" value="${V(k, "next")}"></label></div>
+   <label class="af-l">Note sul pacchetto<textarea name="k_note" rows="2" maxlength="300">${V(k, "note")}</textarea></label>
+   <p class="flabel" style="margin-top:14px">Pagina pubblica</p><label class="af-l">Descrizione<textarea name="desc" rows="2" maxlength="160">${esc(p.desc || "")}</textarea></label>
+   <p class="a-note">${ic("lock", 13)} Partita IVA, referente, email e pacchetto li vedono solo il team Elle e il partner nella sua area. Le ragazze non li vedono.</p><p class="ferr" id="ptE"></p>
+   <button class="abtn primary wide" type="submit" style="margin-top:8px">${ic("check", 16)}Salva partner</button></form>`, c => {
+    c.querySelector("#ptF").onsubmit = e => {
+      e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)), E = c.querySelector("#ptE"), t = n => String(d[n] || "").trim(); if (!t("name")) { E.textContent = "Inserisci il nome dell'attività."; return }
+      const iva = t("piva").replace(/\s|^IT/gi, ""); if (iva && !/^\d{11}$/.test(iva)) { E.textContent = "La partita IVA deve avere 11 cifre."; return }
+      if (t("refTel") && waNum(t("refTel")).length < 8) { E.textContent = "Controlla il telefono del referente."; return }
+      Object.assign(p, { name: t("name"), city: d.city, addr: t("addr"), addr2: t("addr2"), ig: igClean(d.ig), email: t("email"), desc: t("desc"), piva: iva, refName: t("refName"), refTel: t("refTel"), pack: { name: t("k_name"), amount: +d.k_amount || 0, every: d.k_every, how: d.k_how, next: d.k_next || "", note: t("k_note") } });
+      if (!id) { p.id = uid("p-"); db.partners.push(p) } ensurePartner(p); logAct("partner", p.name); persist(); closeBS(); toast("Partner salvato ✓"); if (done) done(p); else aRefresh();
+    };
+  }, { wide: true });
+}
+// segna un pagamento del pacchetto e sposta in avanti la prossima scadenza
+function openPartnerPay(id) {
+  const p = db.partners.find(x => x.id === id), k = p.pack || {}, F_ = (db.partnerFees || []).filter(f => f.partnerId === id);
+  openBS("Pagamenti · " + p.name, `<form class="af" id="ppF"><div class="g2"><label class="af-l">Importo (€)<input name="a" type="number" min="0" step="0.01" value="${+k.amount || ""}"></label><label class="af-l">Stato<div class="selw"><select name="s"><option value="pagato">Pagato</option><option value="da incassare">Da incassare</option></select>${ic("down", 14)}</div></label></div><label class="af-l">Descrizione<input name="l" value="${esc(k.name || "Pacchetto")}"></label><button class="abtn primary wide" type="submit">${ic("check", 15)}Registra pagamento</button></form>
+   <p class="flabel" style="margin-top:16px">Storico</p>${F_.map(f => `<div class="prow2"><span class="cic">${ic("card", 15)}</span><span><b>${esc(f.label)}</b><small>${new Date(f.at).toLocaleDateString("it-IT")}${f.how ? " · " + esc(f.how) : ""}</small></span><em>${eur(f.amount)}${f.status === "da incassare" ? `<button type="button" class="abtn sm ok" data-ppok="${f.id}">Incassato</button>` : "<small>pagato</small>"}</em></div>`).join("") || '<p class="a-empty">Ancora nessun pagamento.</p>'}`, c => {
+    c.querySelectorAll("[data-ppok]").forEach(b => b.onclick = () => { db.partnerFees.find(f => f.id === b.dataset.ppok).status = "pagato"; persist(); toast("Segnato come incassato ✓"); closeBS(); aRefresh() });
+    c.querySelector("#ppF").onsubmit = e => {
+      e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); if (!(+d.a > 0)) { toast("Inserisci l'importo"); return }
+      db.partnerFees = db.partnerFees || []; db.partnerFees.unshift({ id: uid("pf"), partnerId: id, amount: +d.a, label: d.l.trim() || "Pacchetto", how: k.how || "", at: Date.now(), status: d.s });
+      const M_ = { month: 1, quarter: 3, half: 6, year: 12 }[k.every]; if (d.s === "pagato" && k.next && M_) { const n = dtOf(k.next), day = n.getDate(), x = new Date(n.getFullYear(), n.getMonth() + M_, 1); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); k.next = dkey(x) } else if (d.s === "pagato" && k.every === "once") k.next = "";
+      persist(); closeBS(); toast("Pagamento registrato ✓"); aRefresh();
+    };
   });
 }
 
@@ -7051,6 +7235,7 @@ function v5AdminClick(d, nav) {
   if (d.rnok !== undefined) { const r = db.renewals.find(x => x.id === d.rnok); decideRenewal(r, true, "elle"); toast("Rinnovata ✓ nuove date create"); aRefresh(); return true }
   if (d.rnno !== undefined) { const r = db.renewals.find(x => x.id === d.rnno); decideRenewal(r, false, "elle"); toast("Non rinnovata"); aRefresh(); return true }
   if (d.rnping !== undefined) { const r = db.renewals.find(x => x.id === d.rnping), p = partnerOfItem(itemOf(r.itemId)); if (p) { (async () => { try { await navigator.clipboard.writeText(partnerPrivate(p)) } catch (e) { } })(); toast(`Link copiato: invialo a ${p.name}`) } return true }
+  if (d.ptpay !== undefined) { openPartnerPay(d.ptpay); return true }
   if (d.ptnew !== undefined) { openPartnerForm(); return true }
   if (d.ptedit !== undefined) { openPartnerForm(d.ptedit); return true }
   if (d.ptcopy !== undefined) { (async () => { try { await navigator.clipboard.writeText(d.ptcopy); toast("Link copiato ♡") } catch (e) { toast(d.ptcopy) } })(); return true }
@@ -7329,6 +7514,7 @@ function partnerExtrasHTML(p) {
   const its = db.items.filter(i => i.partnerId === p.id), pend = (db.renewals || []).filter(r => r.status === "pending" && r.approver === "partner" && its.some(i => i.id === r.itemId)), fees = (db.partnerFees || []).filter(f => f.partnerId === p.id).slice(0, 4);
   return `${pend.map(r => { const it = itemOf(r.itemId); return `<div class="acard pt-rn"><div class="ac-h"><h2>${ic("refresh", 16)} Rinnovo da confermare</h2><span class="chip st-pend">${esc(RENEW_L[r.every].toUpperCase())}</span></div><p class="prose"><b>${esc(it.title)}</b>: nuovo periodo dal <b>${cap1(fmtShort(dtOf(r.from)))}</b> al <b>${cap1(fmtShort(dtOf(r.to)))}</b>, con le stesse fasce orarie di adesso.${r.fee ? ` Canone del periodo: <b>${eur(r.fee)}</b>.` : ""}</p><div class="row-btns" style="margin-top:10px"><button class="abtn ok" data-prnok="${r.id}">${ic("check", 15)}Confermo il rinnovo</button><button class="abtn danger" data-prnno="${r.id}">Non rinnovare</button></div></div>` }).join("")}
   <div class="a-grid2 pt-x"><section class="acard"><div class="ac-h"><h2>La tua pagina Elle</h2></div><p class="a-note" style="margin:0 0 10px">Condividila sui social o stampa il QR in negozio: le ragazze vedono tutte le tue proposte.</p><div class="ptc-l"><span>${ic("link", 14)}</span><span><b>${esc(partnerPublic(p))}</b></span><button class="abtn icon" data-pcopy="${esc(partnerPublic(p))}">${ic("copy", 14)}</button><button class="abtn icon" data-pqr>${ic("qr", 14)}</button></div></section>
+  <section class="acard"><div class="ac-h"><h2>I tuoi dati</h2></div><div class="ptc-i">${[["pin", "Indirizzo", p.addr], ["pin", "Seconda sede", p.addr2], ["doc", "Partita IVA", p.piva], ["user", "Referente", p.refName], ["wa", "Telefono", p.refTel], ["card", "Pacchetto", packLine(p.pack)], ["card", "Pagamento", packLine(p.pack) ? (p.pack.how || "") : ""], ["cal", "Prossimo pagamento", p.pack && p.pack.next ? dtOf(p.pack.next).toLocaleDateString("it-IT") : ""]].filter(x => x[2]).map(([i, l, v]) => `<span>${ic(i, 14)}<small>${l}</small> ${esc(v)}</span>`).join("") || '<p class="a-empty">Dati non ancora inseriti.</p>'}</div><p class="a-note" style="margin:10px 0 0">Qualcosa non è corretto? Scrivi al team Elle.</p></section>
   <section class="acard"><div class="ac-h"><h2>Rinnovi e canoni</h2></div>${its.filter(i => i.renew && i.renew.every !== "none").map(i => `<div class="prow2"><span class="cic">${ic("refresh", 15)}</span><span><b>${esc(i.title)}</b><small>${RENEW_L[i.renew.every]} · approvi ${i.renew.approval === "partner" ? "tu" : i.renew.approval === "auto" ? "nessuno, è automatico" : "il team Elle"}</small></span></div>`).join("") || '<p class="a-empty">Nessun rinnovo automatico.</p>'}${fees.map(f => `<div class="prow2"><span class="cic">${ic("card", 15)}</span><span><b>${esc(f.label)}</b><small>${new Date(f.at).toLocaleDateString("it-IT")}</small></span><em>${eur(f.amount)}<small>${esc(f.status)}</small></em></div>`).join("")}</section></div>`;
 }
 function wirePartnerExtras(p) {
@@ -7360,7 +7546,7 @@ function drawPartner() {
   list.slice(0, 80).forEach(b => {
     const u = userOf(b.userId), it = itemOf(b.itemId), tr = (it.treatments || []).find(x => x.id === b.treatmentId);
     if (b.date !== last) { h += `<p class="dayh">${fmtDay(dtOf(b.date))}${b.date === dkey(now) ? " · oggi" : ""}</p>`; last = b.date }
-    h += `<div class="pbk">${avatar(u, 52)}<div class="pbk-t"><b>${esc(u.first)} ${esc(u.last)}</b>${igLink(u)}<small>${esc(it.title)}${tr && it.treatments.length > 1 ? " · <b>" + esc(tr.name) + "</b>" : ""}</small></div><div class="pbk-h"><b>${b.time}</b><small>${b.qty > 1 ? b.qty + " persone" : "1 persona"}</small></div></div>`;
+    h += `<div class="pbk">${avatar(u, 52)}<div class="pbk-t"><b>${esc(u.first)} ${esc(u.last)}</b>${igLink(u)}<small>${esc(it.title)}${tr && it.treatments.length > 1 ? " · <b>" + esc(tr.name) + "</b>" : ""}</small></div><div class="pbk-h"><b>${b.time}</b><small>${b.qty > 1 ? b.qty + " persone" : "1 persona"}</small></div></div>`.replace("</small></div><div class=\"pbk-h\">", `${twoPl(it) ? ` · sede: ${esc(plName(it, +b.place || 1))}` : ""}${+b.bal ? ` · <b>saldo da incassare ${eur(b.bal)}</b>` : ""}</small></div><div class="pbk-h">`);
   });
   S("pmain").innerHTML = `<header class="pt-h"><span class="lk-mini">${logoSVG()}</span><span class="pt-k">AREA PARTNER</span><button class="abtn sm" id="ptOut">${ic("logout", 14)}Esci</button></header>
   <div class="pt-hero"><p class="a-kick">${esc(tc(p.city))}</p><h1>${esc(p.name)}</h1><p class="al-sub">${its.map(i => esc(i.title)).join(" · ") || "Nessuna collaborazione collegata"}</p></div>
@@ -7682,7 +7868,7 @@ const SB = {
   password: (email, password) => SB.raw("POST", "/auth/v1/token?grant_type=password", { email, password }, null, true),
   recover: email => SB.raw("POST", "/auth/v1/recover", { email }, null, true),
   setPassword: password => SB.raw("PUT", "/auth/v1/user", { password }),
-  logout: () => SB.raw("POST", "/auth/v1/logout", {}).catch(() => { })
+  logout: () => SB.raw("POST", "/auth/v1/logout?scope=local", {}).catch(() => { })
 };
 const SES_KEY = "elle_session";
 const expErr = () => { const x = new Error("ELLE_ACCESSO_SCADUTO"); x.expired = true; x.status = 401; return x };
@@ -7693,9 +7879,11 @@ function sesSet(j) {
 const cloudRpc = (fn, args) => CLOUD.on && CLOUD.ses ? SB.rpc(fn, args).catch(e => { console.warn("[elle] " + fn, e.message); if (!e.offline) cloudSoon(400); return null }) : Promise.resolve(null);
 
 /* ---------- da oggetti dell'app a righe del database (e ritorno) ---------- */
-const C_ARR = { items: "items", jobs: "jobs", rewards: "rewards", interests: "interests", ads: "ads", coupons: "coupons", bookings: "bookings", payments: "payments", applications: "applications", redemptions: "redemptions", wellsLog: "wells_log", inbox: "inbox", stories: "stories", followerReqs: "follower_reqs", orders: "orders", reports: "reports", pushLog: "push_log", team: "team", renewals: "renewals", partnerFees: "partner_fees", referrals: "referrals", activity: "activity", designReqs: "design_reqs", adClicks: "ad_clicks", matches: "matches", likes: "likes", products: "products" };
+const C_ARR = { items: "items", jobs: "jobs", rewards: "rewards", interests: "interests", ads: "ads", coupons: "coupons", bookings: "bookings", payments: "payments", applications: "applications", redemptions: "redemptions", wellsLog: "wells_log", inbox: "inbox", stories: "stories", followerReqs: "follower_reqs", orders: "orders", reports: "reports", pushLog: "push_log", team: "team", renewals: "renewals", partnerFees: "partner_fees", referrals: "referrals", activity: "activity", designReqs: "design_reqs", adClicks: "ad_clicks", matches: "matches", likes: "likes", products: "products", board: "board" };
 const C_KEY = Object.fromEntries(Object.entries(C_ARR).map(([k, v]) => [v, k]));
-const C_OWN = { bookings: "userId", payments: "userId", applications: "userId", redemptions: "userId", wells_log: "userId", inbox: "to", stories: "userId", follower_reqs: "userId", orders: "userId", reports: "by", ad_clicks: "userId", legal_consents: "userId", legal_cookies: "userId", legal_requests: "userId" };
+const C_OWN = { board: "userId", bookings: "userId", payments: "userId", applications: "userId", redemptions: "userId", wells_log: "userId", inbox: "to", stories: "userId", follower_reqs: "userId", orders: "userId", reports: "by", ad_clicks: "userId", legal_consents: "userId", legal_cookies: "userId", legal_requests: "userId" };
+// dati del partner visibili solo allo staff e al partner stesso (mai alle ragazze)
+const P_PRV = ["email", "piva", "refName", "refTel", "pack"];
 const C_META = ["settings", "bot", "adRates", "content", "training"];
 const U_PUB = ["id", "first", "last", "ig", "city", "photo", "tier", "interests", "friend", "followers", "created", "memberNo", "suspended", "seed"];
 const isUUID = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s || ""));
@@ -7715,7 +7903,7 @@ function toRecs(d) {
     const pub = {}; U_PUB.forEach(f => { if (u[f] !== undefined) pub[f] = u[f] }); if (u.birth) pub.birth = String(u.birth).slice(0, 4) + "-07-01";
     put("users", u.id, pub, u.id); if (!u._pub) { const pr = { ...u }; delete pr._pub; put("users_private", u.id, pr, u.id) }
   });
-  (d.partners || []).forEach(p => { const pub = { ...p }; delete pub.token; delete pub._pub; put("partners", p.id, pub); if (p.token && !p._pub) put("partners_private", p.id, { id: p.id, token: p.token }) });
+  (d.partners || []).forEach(p => { const pub = { ...p }; delete pub.token; delete pub._pub; const prv = { id: p.id, token: p.token }; P_PRV.forEach(f => { if (p[f] !== undefined) prv[f] = p[f]; delete pub[f] }); put("partners", p.id, pub); if (p.token && !p._pub) put("partners_private", p.id, prv) });
   // le domande all'assistente restano private (tabella bot_log, solo staff): nel dato pubblico il registro è vuoto
   C_META.forEach(k => { if (d[k] !== undefined) put("meta", k, k === "bot" && d.bot ? { ...d.bot, log: [] } : d[k]) });
   Object.entries(d.chats || {}).forEach(([m, arr]) => (arr || []).forEach(x => { const id = m + "~" + kOf(x); put("chat_msgs", id, { ...x, m }) }));
@@ -7756,8 +7944,8 @@ function applyRow(d, r, del) {
     case "bookings_pub": { if (del) return arrDel(d.bookings, o => o.id === id && o._pub); const own = d.bookings.find(o => o.id === id && !o._pub); if (own) return; x._pub = true; return replaceIn(d.bookings, x, o => o.id) }
     case "users": { if (del) return arrDel(d.users, o => o.id === id); const u = d.users.find(o => o.id === id); if (u) { if (u._pub) { Object.keys(u).forEach(k => delete u[k]); Object.assign(u, x, { _pub: true }) } else { U_PUB.forEach(f => { if (x[f] !== undefined) u[f] = x[f] }) } } else d.users.push({ ...x, _pub: true }); return }
     case "users_private": { if (del) return arrDel(d.users, o => o.id === id); const u = d.users.find(o => o.id === id); if (u) { Object.keys(u).forEach(k => delete u[k]); Object.assign(u, x) } else d.users.push(x); return }
-    case "partners": { if (del) return arrDel(d.partners, o => o.id === id); const p = d.partners.find(o => o.id === id); if (p) { const t = p.token; Object.keys(p).forEach(k => delete p[k]); Object.assign(p, x); if (t) p.token = t } else d.partners.push({ ...x }); return }
-    case "partners_private": { const p = d.partners.find(o => o.id === id); if (p && x) p.token = x.token; return }
+    case "partners": { if (del) return arrDel(d.partners, o => o.id === id); const p = d.partners.find(o => o.id === id); if (p) { const t = p.token, k0 = {}; P_PRV.forEach(f => { if (p[f] !== undefined) k0[f] = p[f] }); Object.keys(p).forEach(k => delete p[k]); Object.assign(p, x, k0); if (t) p.token = t } else d.partners.push({ ...x }); return }
+    case "partners_private": { const p = d.partners.find(o => o.id === id); if (p && x) { p.token = x.token; P_PRV.forEach(f => { if (x[f] !== undefined) p[f] = x[f] }) } return }
     case "meta": if (C_META.includes(id)) { if (del) return; d[id] = x; if (id === "bot" && d._botlog) d._botlog.forEach(l => botLogMerge(d, l)) } return;
     case "bot_log": { if (del || !x) return; (d._botlog || (d._botlog = [])).push(x); botLogMerge(d, x); return }
     case "chat_msgs": { const m = del ? id.split("~")[0] : x.m, arr = d.chats[m] || (d.chats[m] = []); if (del) return arrDel(arr, o => m + "~" + kOf(o) === id); delete x.m; x._k = x._k || id.slice(m.length + 1); replaceIn(arr, x, kOf); arr.sort((a, b) => (a.at || 0) - (b.at || 0)); return }
@@ -7778,7 +7966,7 @@ function canWrite(r) {
   if (R !== "girl" || !me_) return false;
   switch (r.coll) {
     case "users": case "users_private": return r.id === me_;
-    case "bookings": case "applications": case "stories": case "follower_reqs": case "orders": case "reports": case "legal_consents": case "legal_cookies": case "legal_requests": return r.owner === me_;
+    case "board": case "bookings": case "applications": case "stories": case "follower_reqs": case "orders": case "reports": case "legal_consents": case "legal_cookies": case "legal_requests": return r.owner === me_;
     case "inbox": return r.owner === me_ || x.by === me_;
     case "likes": return x.from === me_;
     case "matches": return x.a === me_ || x.b === me_;
@@ -7813,7 +8001,7 @@ function girlBotLog() {
 /* ---------- invio delle modifiche ---------- */
 const SNAP = new Map();
 const snapSet = r => SNAP.set(r.coll + "|" + r.id, { s: canon(r.data) + "#" + (r.owner || ""), r: { coll: r.coll, id: String(r.id), owner: r.owner || null, data: clean(r.data) } });
-const ERR_IT = { ELLE_ACCESSO_SCADUTO: "Il tuo accesso è scaduto: esci, rientra e riprova", ELLE_POSTI_ESAURITI: "Posti esauriti: qualcun'altra è stata più veloce", ELLE_PROPOSTA_NON_DISPONIBILE: "Questa proposta non è più disponibile", ELLE_PROPOSTA_NON_TROVATA: "Questa proposta non è più disponibile", ELLE_STATO_NON_AMMESSO: "Operazione non consentita", ELLE_NON_TUA: "Operazione non consentita", ELLE_WELLS_INSUFFICIENTI: "Wells insufficienti", ELLE_PREMIO_ESAURITO: "Premio esaurito", ELLE_ANNUNCIO_CHIUSO: "Le candidature per questo annuncio sono chiuse", ELLE_GIA_CANDIDATA: "Ti sei già candidata a questo annuncio" };
+const ERR_IT = { ELLE_ACCESSO_SCADUTO: "Il tuo accesso è scaduto: esci, rientra e riprova", ELLE_IG_CHIUSO: "Serve il profilo Instagram pubblico: confermalo nella scheda", ELLE_TROPPI_ANNUNCI: "Hai già 5 annunci attivi: chiudine uno per pubblicarne un altro", ELLE_POSTI_ESAURITI: "Posti esauriti: qualcun'altra è stata più veloce", ELLE_PROPOSTA_NON_DISPONIBILE: "Questa proposta non è più disponibile", ELLE_PROPOSTA_NON_TROVATA: "Questa proposta non è più disponibile", ELLE_STATO_NON_AMMESSO: "Operazione non consentita", ELLE_NON_TUA: "Operazione non consentita", ELLE_WELLS_INSUFFICIENTI: "Wells insufficienti", ELLE_PREMIO_ESAURITO: "Premio esaurito", ELLE_ANNUNCIO_CHIUSO: "Le candidature per questo annuncio sono chiuse", ELLE_GIA_CANDIDATA: "Ti sei già candidata a questo annuncio" };
 const errIt = m => { const k = Object.keys(ERR_IT).find(k => String(m || "").includes(k)); return k ? ERR_IT[k] : /row-level|permission/.test(m) ? "Operazione non consentita" : "Non è stato possibile salvare, riprova" };
 let PUSHING = null;
 function cloudSchedule() { if (!CLOUD.ready) return; clearTimeout(CLOUD.pushT); CLOUD.pushT = setTimeout(() => cloudPush(), 450) }
@@ -8050,7 +8238,7 @@ function otpForm(email, onDone, back) {
     setTimeout(() => { try { F.code.focus() } catch (e) { } }, 300);
     const tick = () => { R.disabled = left > 0; R.textContent = left > 0 ? `Invia di nuovo tra ${left}s` : "Non è arrivato? Invia di nuovo"; if (left > 0) { left--; tm = setTimeout(tick, 1000) } };
     left = 60; tick();
-    R.onclick = async () => { if (left > 0) return; try { await SB.otp(email); toast("Nuovo codice inviato ♡"); left = 60; tick() } catch (e) { E.textContent = e.status === 429 ? "Troppe richieste: aspetta un minuto." : "Invio non riuscito, riprova." } };
+    R.onclick = async () => { if (left > 0) return; try { await SB.otp(email); toast("Nuovo codice inviato ♡"); left = 60; tick() } catch (e) { E.textContent = e.status === 429 ? "Hai già ricevuto un codice: controlla anche Spam e Promozioni, oppure aspetta un minuto." : "Invio non riuscito, riprova." } };
     S("otpB").onclick = () => { clearTimeout(tm); back() };
     F.onsubmit = async e => {
       e.preventDefault(); const code = String(F.code.value || "").replace(/\D/g, ""); if (code.length < 6) { E.textContent = "Inserisci il codice di 6 cifre."; return }
@@ -8063,7 +8251,11 @@ function otpForm(email, onDone, back) {
 }
 async function cloudSendOtp(email, errEl) {
   try { await SB.otp(email); return true }
-  catch (e) { if (errEl) errEl.textContent = e.offline ? "Sei offline: controlla la connessione." : e.status === 429 ? "Troppe richieste: aspetta un minuto e riprova." : "Non riusciamo a inviare l'email, riprova."; return false }
+  catch (e) {
+    // codice già inviato da meno di un minuto: è ancora valido, si passa a inserirlo invece di bloccare
+    if (e.status === 429 && /after \d+ second|over_email_send_rate/i.test(JSON.stringify(e.body || "") + e.message) && /after \d+ second/i.test(e.message)) { toast("Codice già inviato: controlla l'email"); return true }
+    if (errEl) errEl.textContent = e.offline ? "Sei offline: controlla la connessione." : e.status === 429 ? "In questo momento ci sono troppe iscrizioni: riprova tra qualche minuto." : "Non riusciamo a inviare l'email, riprova."; return false
+  }
 }
 async function cloudAfterLogin() {
   await cloudWhoAmI(); CLOUD.last = ""; await cloudPull(true);
